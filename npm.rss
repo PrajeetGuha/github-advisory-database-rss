@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://prajeetguha.github.io/github-advisory-database-rss/npm.rss</id>
     <title>Security Advisory for JavaScript packages hosted at npmjs.com</title>
-    <updated>2026-12-16T17:48:13.767Z</updated>
+    <updated>2026-12-16T23:47:27.556Z</updated>
     <generator>github-advisory-database-rss</generator>
     <link rel="alternate" href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"/>
     <subtitle>Security Advisory for JavaScript packages hosted at npmjs.com on GitHub</subtitle>
@@ -11,6 +11,42 @@
     <category term="HIGH"/>
     <category term="MODERATE"/>
     <category term="LOW"/>
+    <entry>
+        <title type="html"><![CDATA[[hfs] Rejetto HFS: Predictable session signing enables remote code execution]]></title>
+        <id>https://github.com/advisories/GHSA-xxrm-3f86-v97j</id>
+        <link href="https://github.com/advisories/GHSA-xxrm-3f86-v97j"/>
+        <updated>2026-12-16T19:29:09.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>hfs</td>
+<td><code>&gt;= 3.0.0, &lt; 3.2.1</code></td>
+<td><code>3.2.1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-61500">https://nvd.nist.gov/vuln/detail/CVE-2026-61500</a></li>
+<li><a href="https://github.com/rejetto/hfs/releases/tag/v3.2.1">https://github.com/rejetto/hfs/releases/tag/v3.2.1</a></li>
+<li><a href="https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key">https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key</a></li>
+<li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500">https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500</a></li>
+<li><a href="https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign">https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign</a></li>
+<li><a href="https://github.com/rejetto/hfs/commit/59472e534bf7e056d708382d02935c2eaf956927">https://github.com/rejetto/hfs/commit/59472e534bf7e056d708382d02935c2eaf956927</a></li>
+<li><a href="https://github.com/advisories/GHSA-xxrm-3f86-v97j">https://github.com/advisories/GHSA-xxrm-3f86-v97j</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-xxrm-3f86-v97j</uri>
+        </author>
+        <category label="severity" term="CRITICAL"/>
+        <published>2026-07-13T18:30:54.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[[vite-plus] Vite: Network-exposed development server permits remote code execution]]></title>
         <id>https://github.com/advisories/GHSA-p4f5-76q4-ffq7</id>
@@ -1715,59 +1751,5 @@ default to same-origin or an explicit allowlist.</li>
         </author>
         <category label="severity" term="CRITICAL"/>
         <published>2026-12-14T16:22:22.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[@convex-dev/auth] Convex Auth v1: Password brute force bypassing the sign-in rate limit]]></title>
-        <id>https://github.com/advisories/GHSA-8294-qrgq-r2pw</id>
-        <link href="https://github.com/advisories/GHSA-8294-qrgq-r2pw"/>
-        <updated>2026-12-14T16:20:57.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>@convex-dev/auth</td>
-<td><code>&lt; 0.0.99</code></td>
-<td><code>0.0.99</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="summary">Summary</h3>
-<p><strong>Convex  strongly recommends Convex Auth v1 users to update to <code>@convex-dev/auth@0.0.99</code> or later.</strong></p>
-<p><code>@convex-dev/auth</code> up to 0.0.98 does not apply its failed sign-in rate limit to every path that checks a password. An unauthenticated attacker who knows the email of an account can guess its password without a limit, even when the account is locked after failed sign-ins. A correct guess signs the attacker in as that user.</p>
-<p>This affects every application that uses a password-based provider. Accounts with weak or reused passwords are at most risk.</p>
-<h3 id="impact">Impact</h3>
-<p>Account takeover of users of the application, through password guessing. The attacker can read and change everything that the user can.</p>
-<p>This happens when:</p>
-<ul>
-<li>The application uses <code>@convex-dev/auth</code> &lt; 0.0.99.</li>
-<li>AND it uses a password-based provider: the built-in <code>Password</code> provider, or a custom provider (built on <code>ConvexCredentials</code>) that checks passwords.</li>
-<li>AND the attacker knows the email (or account ID) of the target account.</li>
-</ul>
-<p>Not affected:</p>
-<ul>
-<li>Convex Auth v2 (<code>@convex-dev/auth</code> 2.0.0 and later)</li>
-<li>Applications that only use OAuth, OIDC, <code>Anonymous</code>, or email/phone OTP sign-in.</li>
-</ul>
-<p>The vulnerable code runs inside the application's own Convex deployment, so Convex cloud, self-hosted and local deployments are affected in the same way.</p>
-<h3 id="remediation-and-mitigation">Remediation and mitigation</h3>
-<p>Upgrade to <code>@convex-dev/auth@0.0.99</code> or later and redeploy. This update has no breaking changes.</p>
-<p>Convex is not aware of any exploitation of this issue in the wild. Exploiting it requires a large number of calls to the <code>auth:signIn</code> action. If your deployment's function call volume shows no unusual spike of <code>auth:signIn</code> calls, it is unlikely that it was exploited.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw">https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw</a></li>
-<li><a href="https://github.com/convex/convex-auth/commit/03d0d726b0176276b5ac77a67db979a959a3e095">https://github.com/convex/convex-auth/commit/03d0d726b0176276b5ac77a67db979a959a3e095</a></li>
-<li><a href="https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121">https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121</a></li>
-<li><a href="https://github.com/convex/convex-auth/releases/tag/v0.0.99">https://github.com/convex/convex-auth/releases/tag/v0.0.99</a></li>
-<li><a href="https://github.com/advisories/GHSA-8294-qrgq-r2pw">https://github.com/advisories/GHSA-8294-qrgq-r2pw</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-8294-qrgq-r2pw</uri>
-        </author>
-        <category label="severity" term="CRITICAL"/>
-        <published>2026-12-14T16:20:54.000Z</published>
     </entry>
 </feed>
