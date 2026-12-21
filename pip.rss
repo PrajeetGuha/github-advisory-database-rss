@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://prajeetguha.github.io/github-advisory-database-rss/pip.rss</id>
     <title>Security Advisory for Python packages hosted at PyPI.org</title>
-    <updated>2026-12-21T12:38:54.345Z</updated>
+    <updated>2026-12-21T21:28:23.525Z</updated>
     <generator>github-advisory-database-rss</generator>
     <link rel="alternate" href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"/>
     <subtitle>Security Advisory for Python packages hosted at PyPI.org on GitHub</subtitle>
@@ -11,6 +11,117 @@
     <category term="HIGH"/>
     <category term="MODERATE"/>
     <category term="LOW"/>
+    <entry>
+        <title type="html"><![CDATA[[snowflake-connector-python]  Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled]]></title>
+        <id>https://github.com/advisories/GHSA-wfjf-896m-7r59</id>
+        <link href="https://github.com/advisories/GHSA-wfjf-896m-7r59"/>
+        <updated>2026-12-21T19:15:52.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>snowflake-connector-python</td>
+<td><code>&gt;= 5.0.0b1, &lt; 5.2.0</code></td>
+<td><code>5.2.0</code></td>
+</tr>
+</tbody>
+</table>
+<p>When identifier escaping is disabled through a non-default configuration, the write_pandas() data-loading functionality in the Snowflake Connector for Python and the Snowflake Connector for Python (Universal Core) did not escape DataFrame column names before including them in generated SQL, which could allow SQL injection. In both products, a crafted column name could have been used to chain additional SQL statements onto the generated statement, potentially allowing an attacker to read, modify, or delete other data accessible to the application's Snowflake role. Exploitation required an application to pass attacker-controlled column names into this functionality. The fix is available in Snowflake Connector for Python version 4.8.1 and Snowflake Connector for Python (Universal Core) version 5.2.0. Users must upgrade manually.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123859">https://nvd.nist.gov/vuln/detail/CVE-2026-123859</a></li>
+<li><a href="https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-481-oct-26-2026">https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-481-oct-26-2026</a></li>
+<li><a href="https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-520-nov-4-2026">https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-520-nov-4-2026</a></li>
+<li><a href="https://github.com/snowflakedb/drivers/commit/b1367c9b30ebf81c322dc543ba21e76b6423d6bf">https://github.com/snowflakedb/drivers/commit/b1367c9b30ebf81c322dc543ba21e76b6423d6bf</a></li>
+<li><a href="https://github.com/snowflakedb/snowflake-connector-python/commit/364f3b7ace4ef0258168702c762312dec1f738d2">https://github.com/snowflakedb/snowflake-connector-python/commit/364f3b7ace4ef0258168702c762312dec1f738d2</a></li>
+<li><a href="https://github.com/snowflakedb/drivers/releases/tag/snowflake-connector-python/5.2.0">https://github.com/snowflakedb/drivers/releases/tag/snowflake-connector-python/5.2.0</a></li>
+<li><a href="https://github.com/snowflakedb/snowflake-connector-python/releases/tag/v4.8.1">https://github.com/snowflakedb/snowflake-connector-python/releases/tag/v4.8.1</a></li>
+<li><a href="https://www.snowflake.com/en/why-snowflake/snowflake-security-hub/security-bulletins/CVE-2026-123859">https://www.snowflake.com/en/why-snowflake/snowflake-security-hub/security-bulletins/CVE-2026-123859</a></li>
+<li><a href="https://github.com/advisories/GHSA-wfjf-896m-7r59">https://github.com/advisories/GHSA-wfjf-896m-7r59</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-wfjf-896m-7r59</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-11-06T18:35:24.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[snowflake-connector-python]  Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled]]></title>
+        <id>https://github.com/advisories/GHSA-wfjf-896m-7r59</id>
+        <link href="https://github.com/advisories/GHSA-wfjf-896m-7r59"/>
+        <updated>2026-12-21T19:15:52.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>snowflake-connector-python</td>
+<td><code>&gt;= 2.3.4, &lt; 4.8.1</code></td>
+<td><code>4.8.1</code></td>
+</tr>
+</tbody>
+</table>
+<p>When identifier escaping is disabled through a non-default configuration, the write_pandas() data-loading functionality in the Snowflake Connector for Python and the Snowflake Connector for Python (Universal Core) did not escape DataFrame column names before including them in generated SQL, which could allow SQL injection. In both products, a crafted column name could have been used to chain additional SQL statements onto the generated statement, potentially allowing an attacker to read, modify, or delete other data accessible to the application's Snowflake role. Exploitation required an application to pass attacker-controlled column names into this functionality. The fix is available in Snowflake Connector for Python version 4.8.1 and Snowflake Connector for Python (Universal Core) version 5.2.0. Users must upgrade manually.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123859">https://nvd.nist.gov/vuln/detail/CVE-2026-123859</a></li>
+<li><a href="https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-481-oct-26-2026">https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-481-oct-26-2026</a></li>
+<li><a href="https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-520-nov-4-2026">https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-520-nov-4-2026</a></li>
+<li><a href="https://github.com/snowflakedb/drivers/commit/b1367c9b30ebf81c322dc543ba21e76b6423d6bf">https://github.com/snowflakedb/drivers/commit/b1367c9b30ebf81c322dc543ba21e76b6423d6bf</a></li>
+<li><a href="https://github.com/snowflakedb/snowflake-connector-python/commit/364f3b7ace4ef0258168702c762312dec1f738d2">https://github.com/snowflakedb/snowflake-connector-python/commit/364f3b7ace4ef0258168702c762312dec1f738d2</a></li>
+<li><a href="https://github.com/snowflakedb/drivers/releases/tag/snowflake-connector-python/5.2.0">https://github.com/snowflakedb/drivers/releases/tag/snowflake-connector-python/5.2.0</a></li>
+<li><a href="https://github.com/snowflakedb/snowflake-connector-python/releases/tag/v4.8.1">https://github.com/snowflakedb/snowflake-connector-python/releases/tag/v4.8.1</a></li>
+<li><a href="https://www.snowflake.com/en/why-snowflake/snowflake-security-hub/security-bulletins/CVE-2026-123859">https://www.snowflake.com/en/why-snowflake/snowflake-security-hub/security-bulletins/CVE-2026-123859</a></li>
+<li><a href="https://github.com/advisories/GHSA-wfjf-896m-7r59">https://github.com/advisories/GHSA-wfjf-896m-7r59</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-wfjf-896m-7r59</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-11-06T18:35:24.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[litellm]  LiteLLM: semantic cache can return cross-tenant responses]]></title>
+        <id>https://github.com/advisories/GHSA-237m-2qxv-ww7c</id>
+        <link href="https://github.com/advisories/GHSA-237m-2qxv-ww7c"/>
+        <updated>2026-12-21T18:24:18.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>litellm</td>
+<td><code>&gt;= 1.90.0rc1, &lt; 1.101.0</code></td>
+<td><code>1.101.0</code></td>
+</tr>
+</tbody>
+</table>
+<p>BerriAI LiteLLM before 1.101.0-rc.1 contains a tenant isolation bypass vulnerability in the semantic cache layer that allows authenticated users to read other tenants' cached responses by exploiting a metadata key mismatch between _get_semantic_cache_tenant_scope() and _get_metadata_variable_name(). Attackers holding a valid virtual key can submit semantically similar prompts on affected routes such as /v1/responses and /bedrock/* to retrieve cached responses containing other tenants' personally identifiable information, financial data, or source code, and can cause agentic front-ends to auto-execute attacker-supplied tool calls under victim credentials by returning cached function_call or tool_calls payloads to a different principal.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89032">https://nvd.nist.gov/vuln/detail/CVE-2026-89032</a></li>
+<li><a href="https://github.com/BerriAI/litellm/pull/39590">https://github.com/BerriAI/litellm/pull/39590</a></li>
+<li><a href="https://github.com/BerriAI/litellm/commit/16db51e2cfc28e02bd460481e634a8403ea9265e">https://github.com/BerriAI/litellm/commit/16db51e2cfc28e02bd460481e634a8403ea9265e</a></li>
+<li><a href="https://github.com/BerriAI/litellm/releases/tag/v1.101.0-rc.1">https://github.com/BerriAI/litellm/releases/tag/v1.101.0-rc.1</a></li>
+<li><a href="https://www.vulncheck.com/advisories/berriai-litellm-rc-1-tenant-isolation-bypass-via-semantic-cache-layer">https://www.vulncheck.com/advisories/berriai-litellm-rc-1-tenant-isolation-bypass-via-semantic-cache-layer</a></li>
+<li><a href="https://github.com/advisories/GHSA-237m-2qxv-ww7c">https://github.com/advisories/GHSA-237m-2qxv-ww7c</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-237m-2qxv-ww7c</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-09-25T18:31:27.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[[praisonai] PraisonAI DiscordApproval accepts unrelated channel messages as dangerous-tool approvals]]></title>
         <id>https://github.com/advisories/GHSA-8579-rgg5-ph2m</id>
@@ -3333,179 +3444,5 @@ Currently a failed fetch can still result in a cached empty template directory.<
         </author>
         <category label="severity" term="HIGH"/>
         <published>2026-12-18T17:39:45.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[mlflow] MLflow: CreateModelVersion source validation does not check READ permission on referenced run_id]]></title>
-        <id>https://github.com/advisories/GHSA-gqch-g4w5-7qcw</id>
-        <link href="https://github.com/advisories/GHSA-gqch-g4w5-7qcw"/>
-        <updated>2026-12-18T16:48:07.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>mlflow</td>
-<td><code>&lt; 3.15.0</code></td>
-<td><code>3.15.0</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="affected--patched">Affected / Patched</h3>
-<p>Affected: MLflow deployments using the built-in basic-auth plugin, before 3.15.0. Fixed in <strong>3.15.0</strong> — <code>CreateModelVersion</code> now requires READ permission on the source <code>run_id</code>/<code>model_id</code> (<a href="https://github.com/mlflow/mlflow/pull/24293">https://github.com/mlflow/mlflow/pull/24293</a>).</p>
-<h3 id="summary">Summary</h3>
-<p>The <code>_validate_source_run</code> and <code>_validate_source_model</code> functions in <code>mlflow/server/handlers.py</code> verify that a model version source path is within the artifact directory of a specified run or logged model, but do not check whether the caller has READ permission on that run or model. An authenticated MLflow user can therefore reference another user's run_id in <code>CreateModelVersion</code>, creating a model version whose artifact URI points at the victim's artifact directory. If the calling user has MANAGE permission on the registered model (which they do after creation), they can then read arbitrary files from the victim's artifact directory via <code>GET /model-versions/get-artifact</code>, bypassing the experiment-level READ permission gate on <code>GET /get-artifact</code>.</p>
-<h3 id="details">Details</h3>
-<p><code>POST /api/2.0/mlflow/model-versions/create</code> is protected: the caller must have UPDATE permission on the registered model. However, the source/run_id validation performed inside <code>_validate_source_run</code> only verifies path containment, not caller authorization:</p>
-<pre><code class="language-python"># mlflow/server/handlers.py  _validate_source_run()
-def _validate_source_run(source: str, run_id: str) -&gt; None:
-    if is_local_uri(source):
-        if run_id:
-            store = _get_tracking_store()
-            run = store.get_run(run_id)          # &lt;-- no permission check on run_id
-            source = pathlib.Path(local_file_uri_to_path(source)).resolve()
-            if is_local_uri(run.info.artifact_uri):
-                run_artifact_dir = pathlib.Path(...).resolve()
-                if run_artifact_dir in [source, *source.parents]:
-                    return                       # validation passes
-        raise MlflowException(...)
-</code></pre>
-<p>After creation, the model version's <code>source</code> and <code>run_id</code> point at the victim's artifact directory. The caller can read files from that directory via the model version artifact handler, which derives the artifact path from the stored <code>source</code>:</p>
-<pre><code>GET /model-versions/get-artifact?name=&lt;model&gt;&amp;version=&lt;v&gt;&amp;path=&lt;file&gt;
-</code></pre>
-<p>This bypass matters in deployments where experiment-level permissions are explicitly restricted -- i.e., where the default_permission is NO_PERMISSIONS or the target experiment has no grant for the attacker. Without the bypass, <code>GET /get-artifact</code> for the victim's run would return 403; via the model version artifact handler it returns 200.</p>
-<h3 id="poc">PoC</h3>
-<p>Prerequisites: MLflow v3.13.0, <code>--app-name basic-auth</code>, default_permission=NO_PERMISSIONS (or alice's experiment restricted). Alice owns experiment 2 and run ALICE_RUN_ID. Bob owns experiment 4. Bob has READ on his own resources but NOT on alice's experiment.</p>
-<ol>
-<li>Alice uploads a private file:</li>
-</ol>
-<pre><code class="language-bash"># file is at /mlruns/2/ALICE_RUN_ID/artifacts/secret_weights.txt
-echo "ALICE_SECRET_MODEL_WEIGHTS=0.42" &gt; secret_weights.txt
-</code></pre>
-<ol start="2">
-<li>Bob directly tries to read alice's artifact -- blocked:</li>
-</ol>
-<pre><code>GET /get-artifact?run_id=ALICE_RUN_ID&amp;path=secret_weights.txt HTTP/1.1
-Authorization: Basic &lt;bob credentials&gt;
-</code></pre>
-<p>Response: HTTP 403 (when alice's experiment is private)</p>
-<ol start="3">
-<li>Bob creates a model version referencing alice's run_id as source anchor:</li>
-</ol>
-<pre><code>POST /api/2.0/mlflow/model-versions/create HTTP/1.1
-Authorization: Basic &lt;bob credentials&gt;
-Content-Type: application/json
-
-{"name":"bob-model","source":"/mlruns/2/ALICE_RUN_ID/artifacts","run_id":"ALICE_RUN_ID"}
-</code></pre>
-<p>Response: HTTP 200</p>
-<pre><code class="language-json">{"model_version":{"name":"bob-model","version":"1","source":"/mlruns/2/ALICE_RUN_ID/artifacts","run_id":"ALICE_RUN_ID"}}
-</code></pre>
-<ol start="4">
-<li>Bob reads alice's private file via the model version artifact handler:</li>
-</ol>
-<pre><code>GET /model-versions/get-artifact?name=bob-model&amp;version=1&amp;path=secret_weights.txt HTTP/1.1
-Authorization: Basic &lt;bob credentials&gt;
-</code></pre>
-<p>Response: HTTP 200 -- body contains <code>ALICE_SECRET_MODEL_WEIGHTS=0.42</code></p>
-<p>Live-validated on v3.13.0 with default_permission=READ (the file download is confirmed 200 OK); impact escalates to a true bypass when default_permission=NO_PERMISSIONS.</p>
-<h3 id="impact">Impact</h3>
-<p>An authenticated user who can create registered models can read arbitrary files from any other user's artifact directory, bypassing the experiment-level READ permission gate. Model weights, training data samples, and evaluation reports stored in a run's artifact directory are accessible. The attacker needs UPDATE (or MANAGE) permission on at least one registered model; with default_permission=READ, that is automatically granted to the model creator.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/mlflow/mlflow/security/advisories/GHSA-gqch-g4w5-7qcw">https://github.com/mlflow/mlflow/security/advisories/GHSA-gqch-g4w5-7qcw</a></li>
-<li><a href="https://github.com/mlflow/mlflow/pull/24293">https://github.com/mlflow/mlflow/pull/24293</a></li>
-<li><a href="https://github.com/mlflow/mlflow/commit/4bb7474771c3be808cd9e129defef9305f2869be">https://github.com/mlflow/mlflow/commit/4bb7474771c3be808cd9e129defef9305f2869be</a></li>
-<li><a href="https://github.com/mlflow/mlflow/releases/tag/v3.15.0">https://github.com/mlflow/mlflow/releases/tag/v3.15.0</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-69148">https://nvd.nist.gov/vuln/detail/CVE-2026-69148</a></li>
-<li><a href="https://github.com/advisories/GHSA-gqch-g4w5-7qcw">https://github.com/advisories/GHSA-gqch-g4w5-7qcw</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-gqch-g4w5-7qcw</uri>
-        </author>
-        <category label="severity" term="HIGH"/>
-        <published>2026-08-17T21:59:09.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[Django] Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input]]></title>
-        <id>https://github.com/advisories/GHSA-c37w-4pqp-2hm7</id>
-        <link href="https://github.com/advisories/GHSA-c37w-4pqp-2hm7"/>
-        <updated>2026-12-17T20:52:57.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>Django</td>
-<td><code>&gt;= 6.1a1, &lt; 6.1.3</code></td>
-<td><code>6.1.3</code></td>
-</tr>
-</tbody>
-</table>
-<p>An issue was discovered in Django 6.1 before 6.1.3, 6.0 before 6.0.10, and 5.2 before 5.2.19. <code>django.contrib.gis.gdal.SpatialReference</code> (and related <code>transform()</code> methods and <code>srs</code>/<code>srid</code> setters) do not restrict GDAL’s file and network access when parsing string input, which allows attackers to trigger server-side requests or local file reads via crafted spatial reference strings. Earlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected. Django would like to thank Adraca for reporting this issue.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114582">https://nvd.nist.gov/vuln/detail/CVE-2026-114582</a></li>
-<li><a href="https://github.com/django/django/commit/1c980729e53ef119d43a01d32ead30116c46cd36">https://github.com/django/django/commit/1c980729e53ef119d43a01d32ead30116c46cd36</a></li>
-<li><a href="https://github.com/django/django/commit/3a2ec4378b53c7b8ff5283ad7eba624ffa6f2b2f">https://github.com/django/django/commit/3a2ec4378b53c7b8ff5283ad7eba624ffa6f2b2f</a></li>
-<li><a href="https://github.com/django/django/commit/8bda4d0db15f28828d8db000287562efae5ce063">https://github.com/django/django/commit/8bda4d0db15f28828d8db000287562efae5ce063</a></li>
-<li><a href="https://github.com/django/django/commit/a658355eb51feccbe90b5ca2e3b7f3543cd99e01">https://github.com/django/django/commit/a658355eb51feccbe90b5ca2e3b7f3543cd99e01</a></li>
-<li><a href="https://docs.djangoproject.com/en/dev/releases/security">https://docs.djangoproject.com/en/dev/releases/security</a></li>
-<li><a href="https://www.djangoproject.com/weblog/2026/nov/03/security-releases">https://www.djangoproject.com/weblog/2026/nov/03/security-releases</a></li>
-<li><a href="https://docs.djangoproject.com/en/dev/releases/5.2.19">https://docs.djangoproject.com/en/dev/releases/5.2.19</a></li>
-<li><a href="https://docs.djangoproject.com/en/dev/releases/6.0.10">https://docs.djangoproject.com/en/dev/releases/6.0.10</a></li>
-<li><a href="https://docs.djangoproject.com/en/dev/releases/6.1.3">https://docs.djangoproject.com/en/dev/releases/6.1.3</a></li>
-<li><a href="https://github.com/advisories/GHSA-c37w-4pqp-2hm7">https://github.com/advisories/GHSA-c37w-4pqp-2hm7</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-c37w-4pqp-2hm7</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-11-03T18:31:00.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[Django] Django is vulnerable to server-side request forgery and local file reads via SpatialReference string input]]></title>
-        <id>https://github.com/advisories/GHSA-c37w-4pqp-2hm7</id>
-        <link href="https://github.com/advisories/GHSA-c37w-4pqp-2hm7"/>
-        <updated>2026-12-17T20:52:57.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>Django</td>
-<td><code>&gt;= 6.0a1, &lt; 6.0.10</code></td>
-<td><code>6.0.10</code></td>
-</tr>
-</tbody>
-</table>
-<p>An issue was discovered in Django 6.1 before 6.1.3, 6.0 before 6.0.10, and 5.2 before 5.2.19. <code>django.contrib.gis.gdal.SpatialReference</code> (and related <code>transform()</code> methods and <code>srs</code>/<code>srid</code> setters) do not restrict GDAL’s file and network access when parsing string input, which allows attackers to trigger server-side requests or local file reads via crafted spatial reference strings. Earlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected. Django would like to thank Adraca for reporting this issue.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114582">https://nvd.nist.gov/vuln/detail/CVE-2026-114582</a></li>
-<li><a href="https://github.com/django/django/commit/1c980729e53ef119d43a01d32ead30116c46cd36">https://github.com/django/django/commit/1c980729e53ef119d43a01d32ead30116c46cd36</a></li>
-<li><a href="https://github.com/django/django/commit/3a2ec4378b53c7b8ff5283ad7eba624ffa6f2b2f">https://github.com/django/django/commit/3a2ec4378b53c7b8ff5283ad7eba624ffa6f2b2f</a></li>
-<li><a href="https://github.com/django/django/commit/8bda4d0db15f28828d8db000287562efae5ce063">https://github.com/django/django/commit/8bda4d0db15f28828d8db000287562efae5ce063</a></li>
-<li><a href="https://github.com/django/django/commit/a658355eb51feccbe90b5ca2e3b7f3543cd99e01">https://github.com/django/django/commit/a658355eb51feccbe90b5ca2e3b7f3543cd99e01</a></li>
-<li><a href="https://docs.djangoproject.com/en/dev/releases/security">https://docs.djangoproject.com/en/dev/releases/security</a></li>
-<li><a href="https://www.djangoproject.com/weblog/2026/nov/03/security-releases">https://www.djangoproject.com/weblog/2026/nov/03/security-releases</a></li>
-<li><a href="https://docs.djangoproject.com/en/dev/releases/5.2.19">https://docs.djangoproject.com/en/dev/releases/5.2.19</a></li>
-<li><a href="https://docs.djangoproject.com/en/dev/releases/6.0.10">https://docs.djangoproject.com/en/dev/releases/6.0.10</a></li>
-<li><a href="https://docs.djangoproject.com/en/dev/releases/6.1.3">https://docs.djangoproject.com/en/dev/releases/6.1.3</a></li>
-<li><a href="https://github.com/advisories/GHSA-c37w-4pqp-2hm7">https://github.com/advisories/GHSA-c37w-4pqp-2hm7</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-c37w-4pqp-2hm7</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-11-03T18:31:00.000Z</published>
     </entry>
 </feed>
