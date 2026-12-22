@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://prajeetguha.github.io/github-advisory-database-rss/maven.rss</id>
     <title>Security Advisory for Java artifacts hosted at the Maven central repository</title>
-    <updated>2026-12-22T11:01:35.770Z</updated>
+    <updated>2026-12-22T18:49:16.045Z</updated>
     <generator>github-advisory-database-rss</generator>
     <link rel="alternate" href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"/>
     <subtitle>Security Advisory for Java artifacts hosted at the Maven central repository on GitHub</subtitle>
@@ -11,6 +11,164 @@
     <category term="HIGH"/>
     <category term="MODERATE"/>
     <category term="LOW"/>
+    <entry>
+        <title type="html"><![CDATA[[org.http4k:http4k-security-digest] http4k: `DigestAuthProvider.verify` did not bind to request URI]]></title>
+        <id>https://github.com/advisories/GHSA-p28p-j94q-pg32</id>
+        <link href="https://github.com/advisories/GHSA-p28p-j94q-pg32"/>
+        <updated>2026-12-22T15:59:01.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>org.http4k:http4k-security-digest</td>
+<td><code>&lt;= 4.48.2.0</code></td>
+<td>No fix available</td>
+</tr>
+</tbody>
+</table>
+<h3 id="impact">Impact</h3>
+<p>An issue in <code>DigestAuthProvider.verify</code>:</p>
+<p>The <code>uri</code> parameter in the client's <code>Authorization: Digest …</code> response was not checked against the actual request URL. A captured Digest authentication response could be replayed against any other URL served by the same realm, breaking the per-request-URL binding the Digest scheme assumes.</p>
+<p><strong>Who is affected:</strong> any application using <code>http4k-security-digest</code> for HTTP Digest authentication. The bug has been present since <code>DigestAuthProvider</code> was introduced (commit <code>8a52b615b1</code>, 2021).</p>
+<h3 id="patches">Patches</h3>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Fixed in</th>
+<th>Edition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v6.x (Community)</td>
+<td><strong>6.50.0.0</strong></td>
+<td>Community</td>
+</tr>
+<tr>
+<td>v5.x (LTS)</td>
+<td><strong>5.51.0.0</strong></td>
+<td>Enterprise — contact <a href="mailto:enterprise@http4k.org">enterprise@http4k.org</a> (if Digest auth is present in your v5.x line)</td>
+</tr>
+<tr>
+<td>v4.x (LTS)</td>
+<td><strong>4.51.0.0</strong></td>
+<td>Enterprise — contact <a href="mailto:enterprise@http4k.org">enterprise@http4k.org</a> (if Digest auth is present in your v4.x line)</td>
+</tr>
+</tbody></table>
+<p>The fix:</p>
+<ul>
+<li>Rejects credentials whose <code>uri</code> parameter does not match the request URL.</li>
+</ul>
+<h3 id="workarounds">Workarounds</h3>
+<p>For deployments that cannot upgrade immediately:</p>
+<ul>
+<li><strong>URI binding gap:</strong> place Digest auth behind a reverse proxy that pins requests to a single URL.</li>
+</ul>
+<h3 id="references">References</h3>
+<ul>
+<li>Vulnerability first present: <a href="https://github.com/http4k/http4k/commit/8a52b615b1"><code>8a52b615b1</code></a></li>
+<li>URI binding fix: <a href="https://github.com/http4k/http4k/commit/725f1b9697"><code>725f1b9697</code></a></li>
+<li>Fix release: <a href="https://github.com/http4k/http4k/releases/tag/6.50.0.0">v6.50.0.0</a></li>
+<li>Background: <a href="https://datatracker.ietf.org/doc/html/rfc7616">RFC 7616 — HTTP Digest Access Authentication</a></li>
+</ul>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://github.com/http4k/http4k/security/advisories/GHSA-p28p-j94q-pg32">https://github.com/http4k/http4k/security/advisories/GHSA-p28p-j94q-pg32</a></li>
+<li><a href="https://github.com/http4k/http4k/releases/tag/6.50.0.0">https://github.com/http4k/http4k/releases/tag/6.50.0.0</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-54148">https://nvd.nist.gov/vuln/detail/CVE-2026-54148</a></li>
+<li><a href="https://github.com/github/advisory-database/pull/9477">https://github.com/github/advisory-database/pull/9477</a></li>
+<li><a href="https://github.com/http4k/http4k/commit/725f1b96978dd433348e2b149c1e72b9f5147c90">https://github.com/http4k/http4k/commit/725f1b96978dd433348e2b149c1e72b9f5147c90</a></li>
+<li><a href="https://github.com/advisories/GHSA-p28p-j94q-pg32">https://github.com/advisories/GHSA-p28p-j94q-pg32</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-p28p-j94q-pg32</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-08-17T21:57:41.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[org.http4k:http4k-security-digest] http4k: `DigestAuthProvider.verify` did not bind to request URI]]></title>
+        <id>https://github.com/advisories/GHSA-p28p-j94q-pg32</id>
+        <link href="https://github.com/advisories/GHSA-p28p-j94q-pg32"/>
+        <updated>2026-12-22T15:59:01.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>org.http4k:http4k-security-digest</td>
+<td><code>&gt;= 5.0.0.0, &lt;= 5.47.0.0</code></td>
+<td>No fix available</td>
+</tr>
+</tbody>
+</table>
+<h3 id="impact">Impact</h3>
+<p>An issue in <code>DigestAuthProvider.verify</code>:</p>
+<p>The <code>uri</code> parameter in the client's <code>Authorization: Digest …</code> response was not checked against the actual request URL. A captured Digest authentication response could be replayed against any other URL served by the same realm, breaking the per-request-URL binding the Digest scheme assumes.</p>
+<p><strong>Who is affected:</strong> any application using <code>http4k-security-digest</code> for HTTP Digest authentication. The bug has been present since <code>DigestAuthProvider</code> was introduced (commit <code>8a52b615b1</code>, 2021).</p>
+<h3 id="patches">Patches</h3>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Fixed in</th>
+<th>Edition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v6.x (Community)</td>
+<td><strong>6.50.0.0</strong></td>
+<td>Community</td>
+</tr>
+<tr>
+<td>v5.x (LTS)</td>
+<td><strong>5.51.0.0</strong></td>
+<td>Enterprise — contact <a href="mailto:enterprise@http4k.org">enterprise@http4k.org</a> (if Digest auth is present in your v5.x line)</td>
+</tr>
+<tr>
+<td>v4.x (LTS)</td>
+<td><strong>4.51.0.0</strong></td>
+<td>Enterprise — contact <a href="mailto:enterprise@http4k.org">enterprise@http4k.org</a> (if Digest auth is present in your v4.x line)</td>
+</tr>
+</tbody></table>
+<p>The fix:</p>
+<ul>
+<li>Rejects credentials whose <code>uri</code> parameter does not match the request URL.</li>
+</ul>
+<h3 id="workarounds">Workarounds</h3>
+<p>For deployments that cannot upgrade immediately:</p>
+<ul>
+<li><strong>URI binding gap:</strong> place Digest auth behind a reverse proxy that pins requests to a single URL.</li>
+</ul>
+<h3 id="references">References</h3>
+<ul>
+<li>Vulnerability first present: <a href="https://github.com/http4k/http4k/commit/8a52b615b1"><code>8a52b615b1</code></a></li>
+<li>URI binding fix: <a href="https://github.com/http4k/http4k/commit/725f1b9697"><code>725f1b9697</code></a></li>
+<li>Fix release: <a href="https://github.com/http4k/http4k/releases/tag/6.50.0.0">v6.50.0.0</a></li>
+<li>Background: <a href="https://datatracker.ietf.org/doc/html/rfc7616">RFC 7616 — HTTP Digest Access Authentication</a></li>
+</ul>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://github.com/http4k/http4k/security/advisories/GHSA-p28p-j94q-pg32">https://github.com/http4k/http4k/security/advisories/GHSA-p28p-j94q-pg32</a></li>
+<li><a href="https://github.com/http4k/http4k/releases/tag/6.50.0.0">https://github.com/http4k/http4k/releases/tag/6.50.0.0</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-54148">https://nvd.nist.gov/vuln/detail/CVE-2026-54148</a></li>
+<li><a href="https://github.com/github/advisory-database/pull/9477">https://github.com/github/advisory-database/pull/9477</a></li>
+<li><a href="https://github.com/http4k/http4k/commit/725f1b96978dd433348e2b149c1e72b9f5147c90">https://github.com/http4k/http4k/commit/725f1b96978dd433348e2b149c1e72b9f5147c90</a></li>
+<li><a href="https://github.com/advisories/GHSA-p28p-j94q-pg32">https://github.com/advisories/GHSA-p28p-j94q-pg32</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-p28p-j94q-pg32</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-08-17T21:57:41.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[[com.vaadin:flow-server] Vaadin Flow does not enforce configured upload limits on non-multipart requests]]></title>
         <id>https://github.com/advisories/GHSA-g2p2-75pc-2pm6</id>
@@ -1162,140 +1320,6 @@
 <tr>
 <td>com.vaadin:flow-server</td>
 <td><code>&gt;= 23.5.0, &lt;= 23.5.13</code></td>
-<td>No fix available</td>
-</tr>
-</tbody>
-</table>
-<h3 id="summary">Summary</h3>
-<p>The request size, file size and file count limits that a Vaadin Flow application configures for an upload, on an <code>UploadHandler</code> or on the legacy <code>StreamReceiver</code>, were only enforced for <code>multipart/form-data</code> requests. An upload sent as the raw request body was not checked against them.</p>
-<h3 id="impact">Impact</h3>
-<p>Only applications that configure upload limits are affected. A user who can reach a view containing an upload can send a body of any size, which exhausts memory or disk, and several concurrent requests are enough to make the server unavailable. If the upload view is reachable without logging in, no authentication is needed. Since Vaadin 25.0 the Upload component sends raw request bodies by default; on earlier versions the attack takes a crafted request.</p>
-<h3 id="not-affected">Not affected</h3>
-<p>Applications that configure no upload limits. Vaadin 7 and 8, 11 to 13, 14.0 to 14.9.6, 15 to 21, 22.0 and for Platform only : 23.0 to 23.3.7 while for Flow Server range : 23.0 to 23.3.4.</p>
-<h3 id="patches">Patches</h3>
-<p>Fixed in Vaadin 25.3.10, 24.10.16, 24.9.28, 24.7.22, 24.4.31, 23.6.22 and 14.14.12, which ship <code>flow-server</code> 25.3.11, 24.10.20, 24.9.34, 24.7.23, 24.4.24, 23.6.19 and 2.13.11, and in the 25.4.0-rc5 prerelease. The fixes for the 14, 23 and 24 lines need Vaadin extended maintenance. Lines that are out of maintenance received no fix: move to the newest release of the same major if available or for Vaadin 10 and 22 - use next available patched versions in v14.x or v23.x.</p>
-<h3 id="workarounds">Workarounds</h3>
-<p>Limit the request body size for the upload URLs at the reverse proxy, for example with client_max_body_size in nginx, or with a servlet filter that rejects or caps large request bodies. Servlet container and Spring multipart limits usually do not apply to raw request bodies: Tomcat maxPostSize and Jetty's form limits cover only form-encoded bodies, and spring.servlet.multipart.* covers only multipart requests. Forcing the Upload component to send multipart requests is not enough on its own, because a crafted request can still send a raw body directly.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6">https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/dfe119eebc78f820491f407f3d3fd5d8ca202e84">https://github.com/vaadin/flow/commit/dfe119eebc78f820491f407f3d3fd5d8ca202e84</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/c0fe94c1bcdd1c61a6e3d686f9e5bd3c08f89682">https://github.com/vaadin/flow/commit/c0fe94c1bcdd1c61a6e3d686f9e5bd3c08f89682</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/b748bfc9016aacba7f96b63c63e005f0df521c2e">https://github.com/vaadin/flow/commit/b748bfc9016aacba7f96b63c63e005f0df521c2e</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/b5fae03cbe6f917b73d3ea87b46597034d687bae">https://github.com/vaadin/flow/commit/b5fae03cbe6f917b73d3ea87b46597034d687bae</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/a43d015098e9cbbacadcecb9d38fe9e8635d0784">https://github.com/vaadin/flow/commit/a43d015098e9cbbacadcecb9d38fe9e8635d0784</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/8a780a82591225ad543f5c4a9fc4866a00f44eb2">https://github.com/vaadin/flow/commit/8a780a82591225ad543f5c4a9fc4866a00f44eb2</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/82de56ac49ab701c49ca978d1ed983ad7da21d5a">https://github.com/vaadin/flow/commit/82de56ac49ab701c49ca978d1ed983ad7da21d5a</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/78fa6728977b9d68f9903d6171c77b5692f9cbcb">https://github.com/vaadin/flow/commit/78fa6728977b9d68f9903d6171c77b5692f9cbcb</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/65d0817779bd2ffcadb53578d7d7370146b13856">https://github.com/vaadin/flow/commit/65d0817779bd2ffcadb53578d7d7370146b13856</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/621b5fab7c239a46877f7b5fdd858f5a8b29def3">https://github.com/vaadin/flow/commit/621b5fab7c239a46877f7b5fdd858f5a8b29def3</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/41e57098040f9b972f137879c95a1d8d9f8acac7">https://github.com/vaadin/flow/commit/41e57098040f9b972f137879c95a1d8d9f8acac7</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/3b9cd0f8017413455695072fa334daa9d7c72280">https://github.com/vaadin/flow/commit/3b9cd0f8017413455695072fa334daa9d7c72280</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/29fc4784bdc337e5b946cfa6b89d24271de98fda">https://github.com/vaadin/flow/commit/29fc4784bdc337e5b946cfa6b89d24271de98fda</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/222401acfa3665c6766b9994d5429717d658f407">https://github.com/vaadin/flow/commit/222401acfa3665c6766b9994d5429717d658f407</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/0aa5be48b3424fa4c18f81b88f122208ad468deb">https://github.com/vaadin/flow/commit/0aa5be48b3424fa4c18f81b88f122208ad468deb</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/05aa708f0b02737041b48b5e232e8a13fc498a83">https://github.com/vaadin/flow/commit/05aa708f0b02737041b48b5e232e8a13fc498a83</a></li>
-<li><a href="https://vaadin.com/security/cve-2026-149638">https://vaadin.com/security/cve-2026-149638</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/cve-2026-149638">https://nvd.nist.gov/vuln/detail/cve-2026-149638</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/25.5.0-alpha3">https://github.com/vaadin/flow/releases/tag/25.5.0-alpha3</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/25.4.0-rc5">https://github.com/vaadin/flow/releases/tag/25.4.0-rc5</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/25.3.11">https://github.com/vaadin/flow/releases/tag/25.3.11</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/24.9.34">https://github.com/vaadin/flow/releases/tag/24.9.34</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/24.7.23">https://github.com/vaadin/flow/releases/tag/24.7.23</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/24.4.24">https://github.com/vaadin/flow/releases/tag/24.4.24</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/24.10.20">https://github.com/vaadin/flow/releases/tag/24.10.20</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/23.6.19">https://github.com/vaadin/flow/releases/tag/23.6.19</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/2.13.11">https://github.com/vaadin/flow/releases/tag/2.13.11</a></li>
-<li><a href="https://github.com/advisories/GHSA-g2p2-75pc-2pm6">https://github.com/advisories/GHSA-g2p2-75pc-2pm6</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-g2p2-75pc-2pm6</uri>
-        </author>
-        <category label="severity" term="HIGH"/>
-        <published>2026-12-22T00:58:44.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[com.vaadin:flow-server] Vaadin Flow does not enforce configured upload limits on non-multipart requests]]></title>
-        <id>https://github.com/advisories/GHSA-g2p2-75pc-2pm6</id>
-        <link href="https://github.com/advisories/GHSA-g2p2-75pc-2pm6"/>
-        <updated>2026-12-22T00:59:03.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>com.vaadin:flow-server</td>
-<td><code>&gt;= 23.4.0, &lt;= 23.4.2</code></td>
-<td>No fix available</td>
-</tr>
-</tbody>
-</table>
-<h3 id="summary">Summary</h3>
-<p>The request size, file size and file count limits that a Vaadin Flow application configures for an upload, on an <code>UploadHandler</code> or on the legacy <code>StreamReceiver</code>, were only enforced for <code>multipart/form-data</code> requests. An upload sent as the raw request body was not checked against them.</p>
-<h3 id="impact">Impact</h3>
-<p>Only applications that configure upload limits are affected. A user who can reach a view containing an upload can send a body of any size, which exhausts memory or disk, and several concurrent requests are enough to make the server unavailable. If the upload view is reachable without logging in, no authentication is needed. Since Vaadin 25.0 the Upload component sends raw request bodies by default; on earlier versions the attack takes a crafted request.</p>
-<h3 id="not-affected">Not affected</h3>
-<p>Applications that configure no upload limits. Vaadin 7 and 8, 11 to 13, 14.0 to 14.9.6, 15 to 21, 22.0 and for Platform only : 23.0 to 23.3.7 while for Flow Server range : 23.0 to 23.3.4.</p>
-<h3 id="patches">Patches</h3>
-<p>Fixed in Vaadin 25.3.10, 24.10.16, 24.9.28, 24.7.22, 24.4.31, 23.6.22 and 14.14.12, which ship <code>flow-server</code> 25.3.11, 24.10.20, 24.9.34, 24.7.23, 24.4.24, 23.6.19 and 2.13.11, and in the 25.4.0-rc5 prerelease. The fixes for the 14, 23 and 24 lines need Vaadin extended maintenance. Lines that are out of maintenance received no fix: move to the newest release of the same major if available or for Vaadin 10 and 22 - use next available patched versions in v14.x or v23.x.</p>
-<h3 id="workarounds">Workarounds</h3>
-<p>Limit the request body size for the upload URLs at the reverse proxy, for example with client_max_body_size in nginx, or with a servlet filter that rejects or caps large request bodies. Servlet container and Spring multipart limits usually do not apply to raw request bodies: Tomcat maxPostSize and Jetty's form limits cover only form-encoded bodies, and spring.servlet.multipart.* covers only multipart requests. Forcing the Upload component to send multipart requests is not enough on its own, because a crafted request can still send a raw body directly.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6">https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/dfe119eebc78f820491f407f3d3fd5d8ca202e84">https://github.com/vaadin/flow/commit/dfe119eebc78f820491f407f3d3fd5d8ca202e84</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/c0fe94c1bcdd1c61a6e3d686f9e5bd3c08f89682">https://github.com/vaadin/flow/commit/c0fe94c1bcdd1c61a6e3d686f9e5bd3c08f89682</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/b748bfc9016aacba7f96b63c63e005f0df521c2e">https://github.com/vaadin/flow/commit/b748bfc9016aacba7f96b63c63e005f0df521c2e</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/b5fae03cbe6f917b73d3ea87b46597034d687bae">https://github.com/vaadin/flow/commit/b5fae03cbe6f917b73d3ea87b46597034d687bae</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/a43d015098e9cbbacadcecb9d38fe9e8635d0784">https://github.com/vaadin/flow/commit/a43d015098e9cbbacadcecb9d38fe9e8635d0784</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/8a780a82591225ad543f5c4a9fc4866a00f44eb2">https://github.com/vaadin/flow/commit/8a780a82591225ad543f5c4a9fc4866a00f44eb2</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/82de56ac49ab701c49ca978d1ed983ad7da21d5a">https://github.com/vaadin/flow/commit/82de56ac49ab701c49ca978d1ed983ad7da21d5a</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/78fa6728977b9d68f9903d6171c77b5692f9cbcb">https://github.com/vaadin/flow/commit/78fa6728977b9d68f9903d6171c77b5692f9cbcb</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/65d0817779bd2ffcadb53578d7d7370146b13856">https://github.com/vaadin/flow/commit/65d0817779bd2ffcadb53578d7d7370146b13856</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/621b5fab7c239a46877f7b5fdd858f5a8b29def3">https://github.com/vaadin/flow/commit/621b5fab7c239a46877f7b5fdd858f5a8b29def3</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/41e57098040f9b972f137879c95a1d8d9f8acac7">https://github.com/vaadin/flow/commit/41e57098040f9b972f137879c95a1d8d9f8acac7</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/3b9cd0f8017413455695072fa334daa9d7c72280">https://github.com/vaadin/flow/commit/3b9cd0f8017413455695072fa334daa9d7c72280</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/29fc4784bdc337e5b946cfa6b89d24271de98fda">https://github.com/vaadin/flow/commit/29fc4784bdc337e5b946cfa6b89d24271de98fda</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/222401acfa3665c6766b9994d5429717d658f407">https://github.com/vaadin/flow/commit/222401acfa3665c6766b9994d5429717d658f407</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/0aa5be48b3424fa4c18f81b88f122208ad468deb">https://github.com/vaadin/flow/commit/0aa5be48b3424fa4c18f81b88f122208ad468deb</a></li>
-<li><a href="https://github.com/vaadin/flow/commit/05aa708f0b02737041b48b5e232e8a13fc498a83">https://github.com/vaadin/flow/commit/05aa708f0b02737041b48b5e232e8a13fc498a83</a></li>
-<li><a href="https://vaadin.com/security/cve-2026-149638">https://vaadin.com/security/cve-2026-149638</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/cve-2026-149638">https://nvd.nist.gov/vuln/detail/cve-2026-149638</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/25.5.0-alpha3">https://github.com/vaadin/flow/releases/tag/25.5.0-alpha3</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/25.4.0-rc5">https://github.com/vaadin/flow/releases/tag/25.4.0-rc5</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/25.3.11">https://github.com/vaadin/flow/releases/tag/25.3.11</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/24.9.34">https://github.com/vaadin/flow/releases/tag/24.9.34</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/24.7.23">https://github.com/vaadin/flow/releases/tag/24.7.23</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/24.4.24">https://github.com/vaadin/flow/releases/tag/24.4.24</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/24.10.20">https://github.com/vaadin/flow/releases/tag/24.10.20</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/23.6.19">https://github.com/vaadin/flow/releases/tag/23.6.19</a></li>
-<li><a href="https://github.com/vaadin/flow/releases/tag/2.13.11">https://github.com/vaadin/flow/releases/tag/2.13.11</a></li>
-<li><a href="https://github.com/advisories/GHSA-g2p2-75pc-2pm6">https://github.com/advisories/GHSA-g2p2-75pc-2pm6</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-g2p2-75pc-2pm6</uri>
-        </author>
-        <category label="severity" term="HIGH"/>
-        <published>2026-12-22T00:58:44.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[com.vaadin:flow-server] Vaadin Flow does not enforce configured upload limits on non-multipart requests]]></title>
-        <id>https://github.com/advisories/GHSA-g2p2-75pc-2pm6</id>
-        <link href="https://github.com/advisories/GHSA-g2p2-75pc-2pm6"/>
-        <updated>2026-12-22T00:59:03.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>com.vaadin:flow-server</td>
-<td><code>&gt;= 23.3.5, &lt;= 23.3.31</code></td>
 <td>No fix available</td>
 </tr>
 </tbody>
