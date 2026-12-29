@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://prajeetguha.github.io/github-advisory-database-rss/npm.rss</id>
     <title>Security Advisory for JavaScript packages hosted at npmjs.com</title>
-    <updated>2026-12-28T18:38:51.931Z</updated>
+    <updated>2026-12-29T02:11:58.103Z</updated>
     <generator>github-advisory-database-rss</generator>
     <link rel="alternate" href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm"/>
     <subtitle>Security Advisory for JavaScript packages hosted at npmjs.com on GitHub</subtitle>
@@ -11,6 +11,700 @@
     <category term="HIGH"/>
     <category term="MODERATE"/>
     <category term="LOW"/>
+    <entry>
+        <title type="html"><![CDATA[[node-forge] Forge: Restrictions of an issuer in the CA store are not enforced by verifyCertificateChain()]]></title>
+        <id>https://github.com/advisories/GHSA-j9p8-jr9h-jf4f</id>
+        <link href="https://github.com/advisories/GHSA-j9p8-jr9h-jf4f"/>
+        <updated>2026-12-28T21:49:25.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>node-forge</td>
+<td><code>&lt; 1.5.0</code></td>
+<td><code>1.5.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p><code>pki.verifyCertificateChain()</code> ignored the basicConstraints and keyUsage extensions of a certificate in the CA store if it issued the last certificate of a chain and was not in the chain itself. Certificates issued by a certificate that is not a CA, or below a CA whose pathLenConstraint was exceeded, were accepted. Fixed in node-forge 1.5.0.</p>
+<h3 id="details">Details</h3>
+<p>The checks for CA certificates were only applied to certificates in the chain. A TLS peer normally doesn't send the root certificate, and can also leave out any other certificate that is in the CA store of the application. If the same certificate was sent, the chain was rejected.</p>
+<p>RFC 5280, section 6.2, leaves it to the implementation which information in a trust anchor certificate is used. node-forge already applied its name constraints. OpenSSL and Node.js apply these checks to trust anchors too.</p>
+<p>With the fix, such an issuer is rejected if its basicConstraints extension doesn't have the cA flag, if its keyUsage extension doesn't have the keyCertSign bit, or if its pathLenConstraint is exceeded. An issuer without these extensions is still accepted, and its validity period is still not checked.</p>
+<h3 id="patches">Patches</h3>
+<p>Fixed in node-forge 1.5.0.</p>
+<h3 id="workarounds">Workarounds</h3>
+<p>Only put certificates in the CA store that are CA certificates without a pathLenConstraint. Or add the issuer from <code>caStore.getIssuer()</code> to the end of the chain before the call to <code>pki.verifyCertificateChain()</code>; the chain is then also rejected if the issuer has expired or has no basicConstraints extension.</p>
+<h3 id="impact">Impact</h3>
+<p>Affected are applications that use <code>pki.verifyCertificateChain()</code>, or <code>forge.tls</code> with a CA store, and have a certificate in the CA store that is not a CA, such as a pinned server certificate, or that has a pathLenConstraint.</p>
+<p>An attacker needs the private key of such a certificate that is not a CA, or of a CA below the one with the pathLenConstraint. They could then issue certificates for other names that the application accepts.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/digitalbazaar/forge/security/advisories/GHSA-j9p8-jr9h-jf4f">https://github.com/digitalbazaar/forge/security/advisories/GHSA-j9p8-jr9h-jf4f</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159116">https://nvd.nist.gov/vuln/detail/CVE-2026-159116</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/commit/61e138b617a81e04648686eb4984cff231974fe7">https://github.com/digitalbazaar/forge/commit/61e138b617a81e04648686eb4984cff231974fe7</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/releases/tag/v1.5.0">https://github.com/digitalbazaar/forge/releases/tag/v1.5.0</a></li>
+<li><a href="https://github.com/advisories/GHSA-j9p8-jr9h-jf4f">https://github.com/advisories/GHSA-j9p8-jr9h-jf4f</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-j9p8-jr9h-jf4f</uri>
+        </author>
+        <category label="severity" term="MODERATE"/>
+        <published>2026-12-28T21:49:22.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[node-forge] Forge: Host name check of forge.http ignores the names in subjectAltName]]></title>
+        <id>https://github.com/advisories/GHSA-9qhm-wq3j-j774</id>
+        <link href="https://github.com/advisories/GHSA-9qhm-wq3j-j774"/>
+        <updated>2026-12-28T21:48:28.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>node-forge</td>
+<td><code>&gt;= 1.4.3, &lt; 1.5.0</code></td>
+<td><code>1.5.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p>The default certificate check of <code>forge.http</code> compared the host of a URL only with the subject's common name (CN), and ignored subjectAltName. A CA with name constraints could issue a certificate that was accepted for a host outside of its constraints. Fixed in node-forge 1.5.0.</p>
+<h3 id="details">Details</h3>
+<p>Name constraints apply to the CN only if a certificate has no DNS names in subjectAltName. <code>pki.verifyCertificateChain()</code> follows this rule, like OpenSSL. The default <code>verify</code> callback of <code>forge.http.createClient()</code>, which <code>forge.xhr</code> uses too, didn't. A certificate with the CN <code>victim.example</code> and the DNS name <code>x.attacker.example</code>, issued by a CA that is constrained to <code>x.attacker.example</code>, was valid and accepted for <code>https://victim.example</code>.</p>
+<p>The <code>forge.tls</code> client example in the README had the same check. Applications that copied it are affected in the same way.</p>
+<p>With the fix, the host is compared with the DNS names in subjectAltName, with support for wildcards, and with the CN only if there are none. IP addresses must be in subjectAltName.</p>
+<h3 id="patches">Patches</h3>
+<p>Fixed in node-forge 1.5.0.</p>
+<h3 id="workarounds">Workarounds</h3>
+<p>Pass a <code>verify</code> callback that checks subjectAltName to <code>forge.http.createClient()</code>, <code>forge.xhr</code> or <code>forge.tls.createConnection()</code>. The README of node-forge 1.5.0 has an example.</p>
+<h3 id="impact">Impact</h3>
+<p>Affected are applications that use <code>forge.http</code> or <code>forge.xhr</code> with the default <code>verify</code> callback, and <code>forge.tls</code> clients with the check from the README. <code>forge.http</code> and <code>forge.xhr</code> are not part of <code>require('node-forge')</code>.</p>
+<p>An attacker needs a CA certificate, constrained to other names, from a CA that the application trusts, and must be able to intercept the connection. They could then impersonate any host, and read and change the data.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/digitalbazaar/forge/security/advisories/GHSA-9qhm-wq3j-j774">https://github.com/digitalbazaar/forge/security/advisories/GHSA-9qhm-wq3j-j774</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159117">https://nvd.nist.gov/vuln/detail/CVE-2026-159117</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/commit/9e6e469120a3924fbc4ff7f20c8a4e04517b2503">https://github.com/digitalbazaar/forge/commit/9e6e469120a3924fbc4ff7f20c8a4e04517b2503</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/releases/tag/v1.5.0">https://github.com/digitalbazaar/forge/releases/tag/v1.5.0</a></li>
+<li><a href="https://github.com/advisories/GHSA-9qhm-wq3j-j774">https://github.com/advisories/GHSA-9qhm-wq3j-j774</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-9qhm-wq3j-j774</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-12-28T21:48:26.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[node-forge]  Forge: Certificates can be changed without invalidating their signature through a misplaced "=" in base64 data]]></title>
+        <id>https://github.com/advisories/GHSA-q5xr-2c22-5qfr</id>
+        <link href="https://github.com/advisories/GHSA-q5xr-2c22-5qfr"/>
+        <updated>2026-12-28T21:29:39.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>node-forge</td>
+<td><code>&lt;= 1.4.5</code></td>
+<td><code>1.4.6</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p><code>util.decode64()</code> decoded a misplaced "=" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6.</p>
+<h3 id="details">Details</h3>
+<p><code>util.decode64()</code>, which is also used for PEM, didn't check for a "=" at the start of a group of four characters. It returned a character from 0x100 to 0x103 instead of a byte from 0x00 to 0x03. The SHA-1 and SHA-2 functions drop the high bits of such a character at some positions, so the hash was that of the original data. The parsers use the whole character.</p>
+<p>If a certificate has an explicit <code>cA</code> value of FALSE in its basicConstraints extension at a suitable position, it could be read as TRUE. <code>pki.verifyCertificateChain()</code> then accepted certificates that were issued with the key of that certificate. The modulus of a public key and the signature value could also be read differently.</p>
+<p>With the fix, the result is always a byte, so the same data is hashed and parsed.</p>
+<h3 id="patches">Patches</h3>
+<p>Fixed in node-forge 1.4.6.</p>
+<h3 id="workarounds">Workarounds</h3>
+<p>Convert PEM to DER with another decoder, for example <code>Buffer.from(base64, 'base64').toString('binary')</code>, and use <code>forge.asn1.fromDer()</code> and <code>forge.pki.certificateFromAsn1()</code>.</p>
+<h3 id="proof-of-concept">Proof of concept</h3>
+<p>The submitted PoC is in tests/pocs/ghsa-q5xr-2c22-5qfr.js. Regression tests are in tests/unit/util.js ("should only decode base64 to bytes").</p>
+<h3 id="impact">Impact</h3>
+<p>Applications that verify certificate chains with node-forge are affected. For the <code>cA</code> case, the attacker needs a certificate and its key from a CA that the application trusts, and the certificate must encode <code>cA</code> as FALSE explicitly. DER requires that this default value is left out, so few CAs do this. They could then issue certificates for any name.</p>
+<p>Applications that compare certificates by their encoded form could also miss a changed certificate. No usable private key for a changed modulus has been shown.</p>
+<h3 id="credit">Credit</h3>
+<p>Reported by Stephan Lipp (@sphl, Ada Logics), found with Anthropic's Claude as vulnerability ANT-2026-7MFTX9TZ.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/digitalbazaar/forge/security/advisories/GHSA-q5xr-2c22-5qfr">https://github.com/digitalbazaar/forge/security/advisories/GHSA-q5xr-2c22-5qfr</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161164">https://nvd.nist.gov/vuln/detail/CVE-2026-161164</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/commit/8c712d9bbf23132e8c28d06ea82a811cfa557000">https://github.com/digitalbazaar/forge/commit/8c712d9bbf23132e8c28d06ea82a811cfa557000</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/releases/tag/v1.4.6">https://github.com/digitalbazaar/forge/releases/tag/v1.4.6</a></li>
+<li><a href="https://github.com/advisories/GHSA-q5xr-2c22-5qfr">https://github.com/advisories/GHSA-q5xr-2c22-5qfr</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-q5xr-2c22-5qfr</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-12-28T21:29:37.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[node-forge] Forge: X.509 name constraints bypass via multi-valued RDNs in directory names]]></title>
+        <id>https://github.com/advisories/GHSA-cr65-7wx4-q5vw</id>
+        <link href="https://github.com/advisories/GHSA-cr65-7wx4-q5vw"/>
+        <updated>2026-12-28T21:28:50.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>node-forge</td>
+<td><code>&gt;= 1.4.3, &lt;= 1.4.5</code></td>
+<td><code>1.4.6</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p><code>pki.verifyCertificateChain()</code> compared directory names with name constraints without the boundaries of their relative distinguished names (RDNs). A certificate with a name outside of a permitted subtree, or inside of an excluded one, could be accepted. Fixed in node-forge 1.4.6.</p>
+<h3 id="details">Details</h3>
+<p>An RDN can have more than one attribute, such as <code>O=Good+OU=Evil</code>. The attributes of all RDNs were compared as one list. RFC 5280, section 7.1, requires that two matching RDNs have the same attributes, in any order.</p>
+<ul>
+<li>With a permitted subtree of <code>O=Good</code>, the subject <code>O=Good+OU=Evil</code> was accepted.</li>
+<li>With an excluded subtree of <code>O=Evil+OU=X</code>, a subject with the same attributes in another order was accepted.</li>
+</ul>
+<p>With the fix, names are compared by RDN. For excluded subtrees, an RDN with additional attributes also matches, as before.</p>
+<h3 id="patches">Patches</h3>
+<p>Fixed in node-forge 1.4.6.</p>
+<h3 id="workarounds">Workarounds</h3>
+<p>None.</p>
+<h3 id="proof-of-concept">Proof of concept</h3>
+<p>See Details. Regression tests are in tests/unit/x509.js ("directoryNames with multi-valued RDNs").</p>
+<h3 id="impact">Impact</h3>
+<p>Applications that rely on directoryName constraints of a CA certificate are affected. An attacker needs a certificate from the constrained CA. For permitted subtrees, its name must still have all attributes of a permitted name.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/digitalbazaar/forge/security/advisories/GHSA-cr65-7wx4-q5vw">https://github.com/digitalbazaar/forge/security/advisories/GHSA-cr65-7wx4-q5vw</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159118">https://nvd.nist.gov/vuln/detail/CVE-2026-159118</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/commit/48a978095498cb81666842d29f2eb0c76e9c96ea">https://github.com/digitalbazaar/forge/commit/48a978095498cb81666842d29f2eb0c76e9c96ea</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/releases/tag/v1.4.6">https://github.com/digitalbazaar/forge/releases/tag/v1.4.6</a></li>
+<li><a href="https://github.com/advisories/GHSA-cr65-7wx4-q5vw">https://github.com/advisories/GHSA-cr65-7wx4-q5vw</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-cr65-7wx4-q5vw</uri>
+        </author>
+        <category label="severity" term="LOW"/>
+        <published>2026-12-28T21:28:48.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[ghost] Ghost: Stored XSS via Embed Card Previews]]></title>
+        <id>https://github.com/advisories/GHSA-69qc-f5m6-889c</id>
+        <link href="https://github.com/advisories/GHSA-69qc-f5m6-889c"/>
+        <updated>2026-12-28T21:14:45.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>ghost</td>
+<td><code>&gt;= 6.34.0, &lt;= 6.65.0</code></td>
+<td><code>6.67.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="impact">Impact</h3>
+<p>Embed cards in the Ghost editor could be used to bypass the fix for GHSA-8vhf-xxpj-4qrg. Any staff user, including Contributors, could store scripts in post content that ran when another staff user opened the post in the editor, possibly resulting in compromise of that user's admin session.</p>
+<p>Self-hosted sites should leave the new <code>security.embedPreviewUrl</code> config option at its default. </p>
+<h3 id="vulnerable-versions">Vulnerable versions</h3>
+<p>This vulnerability is present in Ghost from v6.34.0 up to v6.65.0.</p>
+<h3 id="patches">Patches</h3>
+<p>v6.67.0 contains a fix for this issue.</p>
+<h3 id="how-to-update">How to update</h3>
+<p>For self-hosters using Docker, find <a href="https://hub.docker.com/_/ghost">Docker's official Ghost image here</a>. Updating a Docker-based Ghost instance <a href="https://docs.ghost.org/install/docker#updating-ghost">is documented here</a>. </p>
+<p>If your Ghost is a Ghost-CLI install see our documentation on <a href="https://docs.ghost.org/update">updating it to the latest version here</a>. </p>
+<h3 id="references">References</h3>
+<p>Ghost thanks <a href="https://github.com/DONG2209">DONG2209 (Dong Nguyen)</a> and Pedro Pinho for disclosing this vulnerability responsibly.</p>
+<h3 id="for-more-information">For more information</h3>
+<p>If you have any questions or comments about this advisory, email us at <a href="mailto:security@ghost.org">security@ghost.org</a>.</p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://github.com/TryGhost/Ghost/security/advisories/GHSA-69qc-f5m6-889c">https://github.com/TryGhost/Ghost/security/advisories/GHSA-69qc-f5m6-889c</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105643">https://nvd.nist.gov/vuln/detail/CVE-2026-105643</a></li>
+<li><a href="https://github.com/TryGhost/Ghost/commit/98ab498ae31d18796bce5872fe6f1d6bf017a019">https://github.com/TryGhost/Ghost/commit/98ab498ae31d18796bce5872fe6f1d6bf017a019</a></li>
+<li><a href="https://github.com/TryGhost/Ghost/commit/b4dc42f797c680b6e00e6eda5250267ce10315d0">https://github.com/TryGhost/Ghost/commit/b4dc42f797c680b6e00e6eda5250267ce10315d0</a></li>
+<li><a href="https://github.com/advisories/GHSA-69qc-f5m6-889c">https://github.com/advisories/GHSA-69qc-f5m6-889c</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-69qc-f5m6-889c</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-10-07T20:43:05.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[ghost] Ghost: Remote Code Execution via Bookmark Card Images]]></title>
+        <id>https://github.com/advisories/GHSA-788w-68h3-cvxp</id>
+        <link href="https://github.com/advisories/GHSA-788w-68h3-cvxp"/>
+        <updated>2026-12-28T21:10:21.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>ghost</td>
+<td><code>&gt;= 6.56.0, &lt;= 6.65.0</code></td>
+<td><code>6.67.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="impact">Impact</h3>
+<p>An image processing library bundled with Ghost contained a vulnerability in its SVG handling. Any staff user, including Contributors, could create a bookmark card for an attacker-controlled website, resulting in arbitrary commands being run on the Ghost server.</p>
+<h3 id="vulnerable-versions">Vulnerable versions</h3>
+<p>This vulnerability is present in Ghost from v6.56.0 up to v6.65.0.</p>
+<h3 id="patches">Patches</h3>
+<p>v6.67.0 contains a fix for this issue.</p>
+<h3 id="how-to-update">How to update</h3>
+<p>For self-hosters using Docker, find <a href="https://hub.docker.com/_/ghost">Docker's official Ghost image here</a>. Updating a Docker-based Ghost instance <a href="https://docs.ghost.org/install/docker#updating-ghost">is documented here</a>. </p>
+<p>If your Ghost is a Ghost-CLI install see our documentation on <a href="https://docs.ghost.org/update">updating it to the latest version here</a>. </p>
+<h3 id="references">References</h3>
+<p>We thank <a href="https://github.com/rafabd1">Rafael B.</a> for disclosing this vulnerability responsibly.</p>
+<h3 id="for-more-information">For more information</h3>
+<p>If you have any questions or comments about this advisory, email us at <a href="mailto:security@ghost.org">security@ghost.org</a>.</p>
+<h3 id="references-1">References</h3>
+<ul>
+<li><a href="https://github.com/TryGhost/Ghost/security/advisories/GHSA-788w-68h3-cvxp">https://github.com/TryGhost/Ghost/security/advisories/GHSA-788w-68h3-cvxp</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105642">https://nvd.nist.gov/vuln/detail/CVE-2026-105642</a></li>
+<li><a href="https://github.com/TryGhost/Ghost/commit/1be06f4e95a5eb159d14abda7660e689af13cff1">https://github.com/TryGhost/Ghost/commit/1be06f4e95a5eb159d14abda7660e689af13cff1</a></li>
+<li><a href="https://github.com/advisories/GHSA-788w-68h3-cvxp">https://github.com/advisories/GHSA-788w-68h3-cvxp</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-788w-68h3-cvxp</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-10-07T20:43:08.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[vnu-jar] Validator has remote code execution in the checker service through request-supplied schemas]]></title>
+        <id>https://github.com/advisories/GHSA-h42g-x9f9-rgvr</id>
+        <link href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr"/>
+        <updated>2026-12-28T21:24:23.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>vnu-jar</td>
+<td><code>&lt; 26.12.22</code></td>
+<td><code>26.12.22</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="impact">Impact</h3>
+<p>When the checker runs as a web service&nbsp;— <code>nu.validator.servlet.Main</code>, <code>vnu.war</code>, or the Docker image&nbsp;— an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read.</p>
+<p>The service’s <code>schema</code> and <code>preset</code> request parameters took arbitrary schema URLs, <code>data:</code> URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled&nbsp;— so XPath expressions in the schema could call any Java method, <code>java.lang.Runtime.exec()</code> included. And calls to <code>unparsed-text()</code> in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs.</p>
+<p>The Java calls need a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that <code>vnu.jar</code>, <code>vnu.war</code>, the <code>vnu-jar</code> npm package, and the Docker image bundle, or Saxon-PE or Saxon-EE. With the <code>nu.validator:validator</code> Maven artifact and the Saxon-HE version its POM declares, Saxon refuses them&nbsp;— but <code>unparsed-text()</code> still reads local files there.</p>
+<p>The command-line checker (<code>vnu</code>, or <code>java -jar vnu.jar</code>) isn’t affected by itself: Its <code>--schema</code> option takes schemas from the person running it. But a service that hands untrusted schema URLs to the CLI, or to <code>SimpleDocumentValidator</code>, is affected the same way.</p>
+<h3 id="patches">Patches</h3>
+<p>Fixed in 26.12.22. The service now uses only the schemas it preloads at startup (from its presets file, and the built-in checkers), and reports “Only built-in schemas are supported.” for any other schema URL (cf8fa88594). And the bundled jing no longer includes Schematron support at all (d604c23c94), so the CLI’s <code>--schema</code> option no longer takes Schematron schemas either. Saxon itself is no longer bundled, or declared as a dependency (f180e4c48f).</p>
+<p>The fixed version isn’t on Maven Central yet, since a limit on how much a project can release there per month is blocking it. Until it is, use the <code>vnu.jar</code> from the <a href="https://github.com/validator/validator/releases/tag/latest">GitHub release</a> instead of the <code>nu.validator:validator</code> artifact&nbsp;— or apply the workaround below.</p>
+<h3 id="workarounds">Workarounds</h3>
+<p>If you can’t upgrade right away, either don’t expose the checker service to untrusted clients, or have a reverse proxy in front of it reject every request whose <code>schema</code> or <code>preset</code> parameter is non-empty and isn’t exactly one of the values in the presets file. That has to cover POST bodies as well as query strings: The checker’s form posts both parameters as <code>multipart/form-data</code> fields.</p>
+<h3 id="if-you-run-a-public-instance">If you run a public instance</h3>
+<p>Treat a server that’s been reachable this way as possibly compromised. Look in its access logs for <code>schema</code> or <code>preset</code> values that aren’t from the presets file&nbsp;— bearing in mind that a POST body doesn’t show up in most access logs&nbsp;— and rotate every credential the checker’s user could read. The checker fetches arbitrary URLs by design, so it shouldn’t be able to reach internal services at all.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr">https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr</a></li>
+<li><a href="https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1">https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1</a></li>
+<li><a href="https://github.com/advisories/GHSA-h42g-x9f9-rgvr">https://github.com/advisories/GHSA-h42g-x9f9-rgvr</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-h42g-x9f9-rgvr</uri>
+        </author>
+        <category label="severity" term="CRITICAL"/>
+        <published>2026-12-28T20:30:37.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[node-forge] Forge: Certificates can be issued for a different name if a name has characters above 0xFF]]></title>
+        <id>https://github.com/advisories/GHSA-v27q-xm59-5w47</id>
+        <link href="https://github.com/advisories/GHSA-v27q-xm59-5w47"/>
+        <updated>2026-12-28T20:08:13.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>node-forge</td>
+<td><code>&lt;= 1.4.5</code></td>
+<td><code>1.4.6</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p>If a subject, issuer or alternative name had a character above 0xFF, node-forge wrote only the low byte of that character to a certificate. For example, a certificate for "adm\u0169n" was issued for "admin". Fixed in node-forge 1.4.6.</p>
+<h3 id="details">Details</h3>
+<p><code>cert.setSubject()</code> and <code>cert.setIssuer()</code> write a value without a <code>valueTagClass</code> as a PrintableString, with one byte per character. The value was not checked, so the high bits of a character above 0xFF were lost. The same applied to DNS names, e-mail addresses and URIs in the subjectAltName, issuerAltName and cRLDistributionPoints extensions.</p>
+<p>Depending on the position of the character, the signature of the certificate was valid for the changed name.</p>
+<p>With the fix, subject and issuer values with such characters are written as UTF8Strings. In alternative names, they are encoded as UTF-8. These names never become other ASCII names.</p>
+<h3 id="patches">Patches</h3>
+<p>Fixed in node-forge 1.4.6.</p>
+<h3 id="workarounds">Workarounds</h3>
+<p>Reject names with characters above 0xFF, or set <code>valueTagClass</code> to <code>forge.asn1.Type.UTF8</code> for subject values. Convert internationalized domain names to their ASCII form (Punycode).</p>
+<h3 id="proof-of-concept">Proof of concept</h3>
+<p>The submitted PoC is in tests/pocs/ghsa-v27q-xm59-5w47.js. Regression tests are in tests/unit/x509.js ("names with characters above 0xFF").</p>
+<h3 id="impact">Impact</h3>
+<p>Applications that issue certificates with node-forge are affected if they take names from others, check them, and allow characters above 0xFF. An attacker could get a certificate for a name that the application would have refused. Applications that only verify certificates are not affected.</p>
+<h3 id="credit">Credit</h3>
+<p>Reported by Stephan Lipp (@sphl, Ada Logics), found with Anthropic's Claude as vulnerability ANT-2026-TPZ13JW4.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/digitalbazaar/forge/security/advisories/GHSA-v27q-xm59-5w47">https://github.com/digitalbazaar/forge/security/advisories/GHSA-v27q-xm59-5w47</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159119">https://nvd.nist.gov/vuln/detail/CVE-2026-159119</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/commit/77e180f156ae20a609717b98675bf3a17334effc">https://github.com/digitalbazaar/forge/commit/77e180f156ae20a609717b98675bf3a17334effc</a></li>
+<li><a href="https://github.com/digitalbazaar/forge/releases/tag/v1.4.6">https://github.com/digitalbazaar/forge/releases/tag/v1.4.6</a></li>
+<li><a href="https://github.com/advisories/GHSA-v27q-xm59-5w47">https://github.com/advisories/GHSA-v27q-xm59-5w47</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-v27q-xm59-5w47</uri>
+        </author>
+        <category label="severity" term="MODERATE"/>
+        <published>2026-12-28T20:08:10.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[tapflow] Tapflow: Unauthenticated relay crash from a truncated multipart upload]]></title>
+        <id>https://github.com/advisories/GHSA-9q7f-p82q-6r7x</id>
+        <link href="https://github.com/advisories/GHSA-9q7f-p82q-6r7x"/>
+        <updated>2026-12-28T19:09:36.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>tapflow</td>
+<td><code>&lt; 0.27.1</code></td>
+<td><code>0.27.1</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p>A client that can reach the relay port can stop the relay process without signing in, ending every session on it.</p>
+<h3 id="impact">Impact</h3>
+<p>Upload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy that stream with an error, and Node turns an <code>'error'</code> event with no listener into an uncaught exception.</p>
+<p>The invitation-accept endpoint takes uploads without a session, so this needs no sign-in. Profile, settings, comments, builds and recordings uploads had the same pattern behind authentication.</p>
+<p>The relay listens on all interfaces by default, so anyone on the LAN can reach it, and with a tunnel configured so can anyone on the internet. No data is read or changed. The relay stops until it is restarted, and the crash can be repeated.</p>
+<p>The <code>tapflow</code> CLI runs this relay (<code>tapflow start</code>, <code>tapflow relay start</code>), and so does the Docker image.</p>
+<p>A related crash through malformed WebSocket frames, fixed in the same release, is tracked separately in GHSA-m7wx-fpvw-c4pp.</p>
+<h3 id="patches">Patches</h3>
+<p>Fixed in <strong>0.27.1</strong>: every uploaded file stream now has an <code>'error'</code> listener, so a truncated body ends only that request.</p>
+<h3 id="what-to-do">What to do</h3>
+<p>Upgrade to 0.27.1: the <code>tapflow</code> CLI, <code>@tapflowio/relay</code>, or the Docker image <code>tapflow/tapflow:0.27.1</code> / <code>ghcr.io/jo-duchan/tapflow:0.27.1</code>.</p>
+<h3 id="workarounds">Workarounds</h3>
+<p>Limit who can reach the relay port (firewall, or a reverse proxy on a trusted network) and run it under a supervisor that restarts it. Neither prevents the crash.</p>
+<h3 id="credits">Credits</h3>
+<p>Found during an internal review of the relay's connection handling.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/jo-duchan/tapflow/security/advisories/GHSA-9q7f-p82q-6r7x">https://github.com/jo-duchan/tapflow/security/advisories/GHSA-9q7f-p82q-6r7x</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161183">https://nvd.nist.gov/vuln/detail/CVE-2026-161183</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/pull/940">https://github.com/jo-duchan/tapflow/pull/940</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/020a9ef382e8ad00d531f4ad29658fb6d680ed05">https://github.com/jo-duchan/tapflow/commit/020a9ef382e8ad00d531f4ad29658fb6d680ed05</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/ce820c50edb57881fd282c1d7cb2f83c6f9acf07">https://github.com/jo-duchan/tapflow/commit/ce820c50edb57881fd282c1d7cb2f83c6f9acf07</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/releases/tag/v0.27.1">https://github.com/jo-duchan/tapflow/releases/tag/v0.27.1</a></li>
+<li><a href="https://github.com/advisories/GHSA-9q7f-p82q-6r7x">https://github.com/advisories/GHSA-9q7f-p82q-6r7x</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-9q7f-p82q-6r7x</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-12-28T19:09:33.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[@tapflowio/relay] Tapflow: Unauthenticated relay crash from a truncated multipart upload]]></title>
+        <id>https://github.com/advisories/GHSA-9q7f-p82q-6r7x</id>
+        <link href="https://github.com/advisories/GHSA-9q7f-p82q-6r7x"/>
+        <updated>2026-12-28T19:09:36.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>@tapflowio/relay</td>
+<td><code>&lt; 0.27.1</code></td>
+<td><code>0.27.1</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p>A client that can reach the relay port can stop the relay process without signing in, ending every session on it.</p>
+<h3 id="impact">Impact</h3>
+<p>Upload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy that stream with an error, and Node turns an <code>'error'</code> event with no listener into an uncaught exception.</p>
+<p>The invitation-accept endpoint takes uploads without a session, so this needs no sign-in. Profile, settings, comments, builds and recordings uploads had the same pattern behind authentication.</p>
+<p>The relay listens on all interfaces by default, so anyone on the LAN can reach it, and with a tunnel configured so can anyone on the internet. No data is read or changed. The relay stops until it is restarted, and the crash can be repeated.</p>
+<p>The <code>tapflow</code> CLI runs this relay (<code>tapflow start</code>, <code>tapflow relay start</code>), and so does the Docker image.</p>
+<p>A related crash through malformed WebSocket frames, fixed in the same release, is tracked separately in GHSA-m7wx-fpvw-c4pp.</p>
+<h3 id="patches">Patches</h3>
+<p>Fixed in <strong>0.27.1</strong>: every uploaded file stream now has an <code>'error'</code> listener, so a truncated body ends only that request.</p>
+<h3 id="what-to-do">What to do</h3>
+<p>Upgrade to 0.27.1: the <code>tapflow</code> CLI, <code>@tapflowio/relay</code>, or the Docker image <code>tapflow/tapflow:0.27.1</code> / <code>ghcr.io/jo-duchan/tapflow:0.27.1</code>.</p>
+<h3 id="workarounds">Workarounds</h3>
+<p>Limit who can reach the relay port (firewall, or a reverse proxy on a trusted network) and run it under a supervisor that restarts it. Neither prevents the crash.</p>
+<h3 id="credits">Credits</h3>
+<p>Found during an internal review of the relay's connection handling.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/jo-duchan/tapflow/security/advisories/GHSA-9q7f-p82q-6r7x">https://github.com/jo-duchan/tapflow/security/advisories/GHSA-9q7f-p82q-6r7x</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161183">https://nvd.nist.gov/vuln/detail/CVE-2026-161183</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/pull/940">https://github.com/jo-duchan/tapflow/pull/940</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/020a9ef382e8ad00d531f4ad29658fb6d680ed05">https://github.com/jo-duchan/tapflow/commit/020a9ef382e8ad00d531f4ad29658fb6d680ed05</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/ce820c50edb57881fd282c1d7cb2f83c6f9acf07">https://github.com/jo-duchan/tapflow/commit/ce820c50edb57881fd282c1d7cb2f83c6f9acf07</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/releases/tag/v0.27.1">https://github.com/jo-duchan/tapflow/releases/tag/v0.27.1</a></li>
+<li><a href="https://github.com/advisories/GHSA-9q7f-p82q-6r7x">https://github.com/advisories/GHSA-9q7f-p82q-6r7x</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-9q7f-p82q-6r7x</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-12-28T19:09:33.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[@tapflowio/relay] Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit]]></title>
+        <id>https://github.com/advisories/GHSA-3rhv-q43w-vpjg</id>
+        <link href="https://github.com/advisories/GHSA-3rhv-q43w-vpjg"/>
+        <updated>2026-12-28T18:43:59.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>@tapflowio/relay</td>
+<td><code>&lt;= 0.32.0</code></td>
+<td><code>0.33.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p>POST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding.</p>
+<h3 id="details">Details</h3>
+<p><code>RelayServer.registerRoutes()</code> maps the login route to <code>handleLogin()</code> (<code>packages/relay/src/RelayServer.ts:563</code>). <code>handleLogin()</code> calls <code>readJson()</code> before checking credentials or consulting the login rate limiter (<code>packages/relay/src/api/auth.ts:21-31</code>).</p>
+<p><code>readJson()</code> calls <code>readBody()</code> (<code>packages/relay/src/router.ts:79-82</code>). <code>readBody()</code> stores every request chunk in an array and calls <code>Buffer.concat()</code> when the request ends, without enforcing a byte limit (<code>packages/relay/src/router.ts:70-77</code>). The existing <code>readBodyLimited()</code> is not used by <code>readJson()</code> (<code>packages/relay/src/router.ts:88-102</code>). An unauthenticated network client therefore controls how much memory the relay allocates before any identity or body-size limit applies.</p>
+<p><code>handleDoReset()</code> also calls <code>readJson()</code> before checking its reset token (<code>packages/relay/src/api/passwordReset.ts:91-95</code>). An OOM was not tested on that route.</p>
+<h3 id="proof-of-concept">Proof of concept</h3>
+<ol>
+<li><p>Run relay v0.32.0 at commit <code>414bd991703c2a46d744b3654cadb05df81e0571</code> with Node.js 22 on Linux and a 768 MiB memory limit, reachable without an intermediary request-body limit. <code>GET /api/v1/auth/status</code> returned HTTP 200 with <code>{"initialized":false,"canInitialize":false}</code>.</p>
+</li>
+<li><p>A login request with invalid credentials returned HTTP 401 <code>{"error":"Invalid credentials"}</code>, confirming the route is reachable anonymously:</p>
+</li>
+</ol>
+<pre><code class="language-sh">curl -sS -i -X POST -H 'Content-Type: application/json' \
+  -d '{"email":"&lt;test-email@example.invalid&gt;","password":"&lt;invalid-password&gt;"}' \
+  'http://&lt;relay-host&gt;:&lt;port&gt;/api/v1/auth/login'
+</code></pre>
+<ol start="3">
+<li>An unauthenticated <code>POST /api/v1/auth/login</code> with <code>Content-Length: 1073741824</code>, streaming the body from a 256 KiB buffer and sending no <code>Cookie</code> or <code>Authorization</code> header. After 763,625,472 bytes the client received <code>ECONNRESET</code>; the environment reported <code>OOMKilled=true</code> and exit code 137, and the status endpoint stopped accepting connections until the process restarted.</li>
+</ol>
+<h3 id="impact">Impact</h3>
+<p>An unauthenticated client that can reach the relay can force the process to allocate memory proportional to the request body, up to and including an out-of-memory kill. The tested deployment was killed at roughly 764 MB against a 768 MiB limit and its HTTP endpoint stopped responding until restart.</p>
+<p>A control run without a memory limit accepted 1 GiB and returned HTTP 500 without the process dying, so the effect depends on the deployment's memory limit and any proxy body-size limit in front of the relay.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/jo-duchan/tapflow/security/advisories/GHSA-3rhv-q43w-vpjg">https://github.com/jo-duchan/tapflow/security/advisories/GHSA-3rhv-q43w-vpjg</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161176">https://nvd.nist.gov/vuln/detail/CVE-2026-161176</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/43cfda0852f7ba274eaea8af2fbb3690498ce099">https://github.com/jo-duchan/tapflow/commit/43cfda0852f7ba274eaea8af2fbb3690498ce099</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/releases/tag/v0.33.0">https://github.com/jo-duchan/tapflow/releases/tag/v0.33.0</a></li>
+<li><a href="https://github.com/advisories/GHSA-3rhv-q43w-vpjg">https://github.com/advisories/GHSA-3rhv-q43w-vpjg</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-3rhv-q43w-vpjg</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-12-28T18:43:56.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[tapflow] Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit]]></title>
+        <id>https://github.com/advisories/GHSA-3rhv-q43w-vpjg</id>
+        <link href="https://github.com/advisories/GHSA-3rhv-q43w-vpjg"/>
+        <updated>2026-12-28T18:43:59.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>tapflow</td>
+<td><code>&lt;= 0.32.0</code></td>
+<td><code>0.33.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p>POST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding.</p>
+<h3 id="details">Details</h3>
+<p><code>RelayServer.registerRoutes()</code> maps the login route to <code>handleLogin()</code> (<code>packages/relay/src/RelayServer.ts:563</code>). <code>handleLogin()</code> calls <code>readJson()</code> before checking credentials or consulting the login rate limiter (<code>packages/relay/src/api/auth.ts:21-31</code>).</p>
+<p><code>readJson()</code> calls <code>readBody()</code> (<code>packages/relay/src/router.ts:79-82</code>). <code>readBody()</code> stores every request chunk in an array and calls <code>Buffer.concat()</code> when the request ends, without enforcing a byte limit (<code>packages/relay/src/router.ts:70-77</code>). The existing <code>readBodyLimited()</code> is not used by <code>readJson()</code> (<code>packages/relay/src/router.ts:88-102</code>). An unauthenticated network client therefore controls how much memory the relay allocates before any identity or body-size limit applies.</p>
+<p><code>handleDoReset()</code> also calls <code>readJson()</code> before checking its reset token (<code>packages/relay/src/api/passwordReset.ts:91-95</code>). An OOM was not tested on that route.</p>
+<h3 id="proof-of-concept">Proof of concept</h3>
+<ol>
+<li><p>Run relay v0.32.0 at commit <code>414bd991703c2a46d744b3654cadb05df81e0571</code> with Node.js 22 on Linux and a 768 MiB memory limit, reachable without an intermediary request-body limit. <code>GET /api/v1/auth/status</code> returned HTTP 200 with <code>{"initialized":false,"canInitialize":false}</code>.</p>
+</li>
+<li><p>A login request with invalid credentials returned HTTP 401 <code>{"error":"Invalid credentials"}</code>, confirming the route is reachable anonymously:</p>
+</li>
+</ol>
+<pre><code class="language-sh">curl -sS -i -X POST -H 'Content-Type: application/json' \
+  -d '{"email":"&lt;test-email@example.invalid&gt;","password":"&lt;invalid-password&gt;"}' \
+  'http://&lt;relay-host&gt;:&lt;port&gt;/api/v1/auth/login'
+</code></pre>
+<ol start="3">
+<li>An unauthenticated <code>POST /api/v1/auth/login</code> with <code>Content-Length: 1073741824</code>, streaming the body from a 256 KiB buffer and sending no <code>Cookie</code> or <code>Authorization</code> header. After 763,625,472 bytes the client received <code>ECONNRESET</code>; the environment reported <code>OOMKilled=true</code> and exit code 137, and the status endpoint stopped accepting connections until the process restarted.</li>
+</ol>
+<h3 id="impact">Impact</h3>
+<p>An unauthenticated client that can reach the relay can force the process to allocate memory proportional to the request body, up to and including an out-of-memory kill. The tested deployment was killed at roughly 764 MB against a 768 MiB limit and its HTTP endpoint stopped responding until restart.</p>
+<p>A control run without a memory limit accepted 1 GiB and returned HTTP 500 without the process dying, so the effect depends on the deployment's memory limit and any proxy body-size limit in front of the relay.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/jo-duchan/tapflow/security/advisories/GHSA-3rhv-q43w-vpjg">https://github.com/jo-duchan/tapflow/security/advisories/GHSA-3rhv-q43w-vpjg</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161176">https://nvd.nist.gov/vuln/detail/CVE-2026-161176</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/43cfda0852f7ba274eaea8af2fbb3690498ce099">https://github.com/jo-duchan/tapflow/commit/43cfda0852f7ba274eaea8af2fbb3690498ce099</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/releases/tag/v0.33.0">https://github.com/jo-duchan/tapflow/releases/tag/v0.33.0</a></li>
+<li><a href="https://github.com/advisories/GHSA-3rhv-q43w-vpjg">https://github.com/advisories/GHSA-3rhv-q43w-vpjg</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-3rhv-q43w-vpjg</uri>
+        </author>
+        <category label="severity" term="HIGH"/>
+        <published>2026-12-28T18:43:56.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[tapflow] Tapflow: Authenticated users can exhaust relay disk space through unbounded recording uploads]]></title>
+        <id>https://github.com/advisories/GHSA-jj96-5xwq-j8mx</id>
+        <link href="https://github.com/advisories/GHSA-jj96-5xwq-j8mx"/>
+        <updated>2026-12-28T18:43:15.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>tapflow</td>
+<td><code>&lt;= 0.32.0</code></td>
+<td><code>0.33.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p>Any signed-in user, including a Viewer, can upload recordings of unlimited size to the relay, and no upload route checks the free space left on the data volume. Repeated uploads can fill the volume that also holds the SQLite database, after which writes such as creating an app or uploading a recording fail until the files are removed. Severity is Moderate: an account is required, reads and sign-in keep working, and deleting the files restores service without a restart.</p>
+<h3 id="details">Details</h3>
+<p>POST /api/v1/recordings/upload is handled by handleUploadRecording (packages/relay/src/api/recordings.ts:16-60 in v0.32.0). It only requires authentication, so every role, Viewer included, can reach it. It creates its Busboy parser without limits, unlike every other upload route (builds 500 MB, comment attachments 5 MB, avatars 2 MB), and hands each file stream to pipeUpload (packages/relay/src/lib/uploads.ts:27-48), which writes it to disk without counting bytes.</p>
+<p>Recordings are stored under /recordings, and tapflow.db lives in the same data directory (packages/relay/src/server.ts). In a default deployment both share one filesystem. Nothing on any upload path reserves space for the database, so a full volume makes SQLite writes fail with SqliteError: database or disk is full.</p>
+<p>Recordings expire after 72 hours, so the purge frees the space eventually, but nothing stops uploads before then.</p>
+<h3 id="proof-of-concept">Proof of concept</h3>
+<p>Reported against v0.32.0 (414bd991703c2a46d744b3654cadb05df81e0571), Node.js 22, with TAPFLOW_DATA_DIR on a 128 MiB ext4 filesystem (about 117 MB free).</p>
+<ol>
+<li>Sign in as a Viewer. A build upload from this account returns 403 Viewers have read-only access.</li>
+<li>From the same Viewer, POST /api/v1/recordings/upload a 12 MiB multipart file. It returns 200 and occupies 12,582,912 bytes on disk.</li>
+<li>Repeat with files sized to the remaining space until the filesystem reports 100% use. Every upload returns 200.</li>
+<li>As an Admin, create an app. It returns 500, and the relay logs SqliteError: database or disk is full. A further 64 KiB recording upload returns 500 Write failed.</li>
+<li>Read routes and a fresh sign-in still return 200. After the uploaded recordings are deleted, app creation returns 201 without a restart.</li>
+</ol>
+<h3 id="impact">Impact</h3>
+<p>Denial of service (CWE-770, allocation of resources without limits). It affects self-hosted relays where the recordings directory and the database share a volume, which is the default. An attacker needs a valid account of any role, so the exposure is to insiders or holders of a compromised account, not anonymous network clients. Writes fail until space is freed; reads and existing sessions are unaffected.</p>
+<p>Workarounds until the patched release: put /recordings on its own volume, or cap request bodies for /api/v1/recordings/upload at a reverse proxy.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/jo-duchan/tapflow/security/advisories/GHSA-jj96-5xwq-j8mx">https://github.com/jo-duchan/tapflow/security/advisories/GHSA-jj96-5xwq-j8mx</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161177">https://nvd.nist.gov/vuln/detail/CVE-2026-161177</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/87b4212534d795ab36ce33e269739497651f68b8">https://github.com/jo-duchan/tapflow/commit/87b4212534d795ab36ce33e269739497651f68b8</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/c431e88c6fbaa4625ccbc2ae67d013b151141ee3">https://github.com/jo-duchan/tapflow/commit/c431e88c6fbaa4625ccbc2ae67d013b151141ee3</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/releases/tag/v0.33.0">https://github.com/jo-duchan/tapflow/releases/tag/v0.33.0</a></li>
+<li><a href="https://github.com/advisories/GHSA-jj96-5xwq-j8mx">https://github.com/advisories/GHSA-jj96-5xwq-j8mx</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-jj96-5xwq-j8mx</uri>
+        </author>
+        <category label="severity" term="MODERATE"/>
+        <published>2026-12-28T18:43:11.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[[@tapflowio/relay] Tapflow: Authenticated users can exhaust relay disk space through unbounded recording uploads]]></title>
+        <id>https://github.com/advisories/GHSA-jj96-5xwq-j8mx</id>
+        <link href="https://github.com/advisories/GHSA-jj96-5xwq-j8mx"/>
+        <updated>2026-12-28T18:43:15.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>@tapflowio/relay</td>
+<td><code>&lt;= 0.32.0</code></td>
+<td><code>0.33.0</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="summary">Summary</h3>
+<p>Any signed-in user, including a Viewer, can upload recordings of unlimited size to the relay, and no upload route checks the free space left on the data volume. Repeated uploads can fill the volume that also holds the SQLite database, after which writes such as creating an app or uploading a recording fail until the files are removed. Severity is Moderate: an account is required, reads and sign-in keep working, and deleting the files restores service without a restart.</p>
+<h3 id="details">Details</h3>
+<p>POST /api/v1/recordings/upload is handled by handleUploadRecording (packages/relay/src/api/recordings.ts:16-60 in v0.32.0). It only requires authentication, so every role, Viewer included, can reach it. It creates its Busboy parser without limits, unlike every other upload route (builds 500 MB, comment attachments 5 MB, avatars 2 MB), and hands each file stream to pipeUpload (packages/relay/src/lib/uploads.ts:27-48), which writes it to disk without counting bytes.</p>
+<p>Recordings are stored under /recordings, and tapflow.db lives in the same data directory (packages/relay/src/server.ts). In a default deployment both share one filesystem. Nothing on any upload path reserves space for the database, so a full volume makes SQLite writes fail with SqliteError: database or disk is full.</p>
+<p>Recordings expire after 72 hours, so the purge frees the space eventually, but nothing stops uploads before then.</p>
+<h3 id="proof-of-concept">Proof of concept</h3>
+<p>Reported against v0.32.0 (414bd991703c2a46d744b3654cadb05df81e0571), Node.js 22, with TAPFLOW_DATA_DIR on a 128 MiB ext4 filesystem (about 117 MB free).</p>
+<ol>
+<li>Sign in as a Viewer. A build upload from this account returns 403 Viewers have read-only access.</li>
+<li>From the same Viewer, POST /api/v1/recordings/upload a 12 MiB multipart file. It returns 200 and occupies 12,582,912 bytes on disk.</li>
+<li>Repeat with files sized to the remaining space until the filesystem reports 100% use. Every upload returns 200.</li>
+<li>As an Admin, create an app. It returns 500, and the relay logs SqliteError: database or disk is full. A further 64 KiB recording upload returns 500 Write failed.</li>
+<li>Read routes and a fresh sign-in still return 200. After the uploaded recordings are deleted, app creation returns 201 without a restart.</li>
+</ol>
+<h3 id="impact">Impact</h3>
+<p>Denial of service (CWE-770, allocation of resources without limits). It affects self-hosted relays where the recordings directory and the database share a volume, which is the default. An attacker needs a valid account of any role, so the exposure is to insiders or holders of a compromised account, not anonymous network clients. Writes fail until space is freed; reads and existing sessions are unaffected.</p>
+<p>Workarounds until the patched release: put /recordings on its own volume, or cap request bodies for /api/v1/recordings/upload at a reverse proxy.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://github.com/jo-duchan/tapflow/security/advisories/GHSA-jj96-5xwq-j8mx">https://github.com/jo-duchan/tapflow/security/advisories/GHSA-jj96-5xwq-j8mx</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-161177">https://nvd.nist.gov/vuln/detail/CVE-2026-161177</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/87b4212534d795ab36ce33e269739497651f68b8">https://github.com/jo-duchan/tapflow/commit/87b4212534d795ab36ce33e269739497651f68b8</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/commit/c431e88c6fbaa4625ccbc2ae67d013b151141ee3">https://github.com/jo-duchan/tapflow/commit/c431e88c6fbaa4625ccbc2ae67d013b151141ee3</a></li>
+<li><a href="https://github.com/jo-duchan/tapflow/releases/tag/v0.33.0">https://github.com/jo-duchan/tapflow/releases/tag/v0.33.0</a></li>
+<li><a href="https://github.com/advisories/GHSA-jj96-5xwq-j8mx">https://github.com/advisories/GHSA-jj96-5xwq-j8mx</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-jj96-5xwq-j8mx</uri>
+        </author>
+        <category label="severity" term="MODERATE"/>
+        <published>2026-12-28T18:43:11.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[[node-forge] Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names]]></title>
         <id>https://github.com/advisories/GHSA-8vcw-c7rf-mfwq</id>
@@ -286,631 +980,5 @@ Authorization: ApiKey &lt;DEV_KEY&gt;
         </author>
         <category label="severity" term="MODERATE"/>
         <published>2026-12-23T19:16:05.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[flowise-components] Duplicate Advisory: Flowise has path traversal in vector store `basePath']]></title>
-        <id>https://github.com/advisories/GHSA-g8g5-48h4-5r8h</id>
-        <link href="https://github.com/advisories/GHSA-g8g5-48h4-5r8h"/>
-        <updated>2026-12-23T19:12:14.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>flowise-components</td>
-<td><code>&lt; 3.1.0</code></td>
-<td><code>3.1.0</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="duplicate-advisory">Duplicate Advisory</h3>
-<p>This advisory has been withdrawn because it is a duplicate of GHSA-w6v6-49gh-mc9w. This link is maintained to preserve external references.</p>
-<h3 id="original-description">Original Description</h3>
-<p>Flowise before 3.1.0 contains a path traversal vulnerability in Faiss and SimpleStore vector store implementations that accept unsanitized basePath parameters from authenticated users. Attackers with valid API tokens can write vector store data to arbitrary filesystem locations, potentially enabling code execution or data exfiltration.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-w6v6-49gh-mc9w">https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-w6v6-49gh-mc9w</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-56273">https://nvd.nist.gov/vuln/detail/CVE-2026-56273</a></li>
-<li><a href="https://www.vulncheck.com/advisories/flowise-path-traversal-in-vector-store-basepath-parameter">https://www.vulncheck.com/advisories/flowise-path-traversal-in-vector-store-basepath-parameter</a></li>
-<li><a href="https://github.com/FlowiseAI/Flowise/pull/5729">https://github.com/FlowiseAI/Flowise/pull/5729</a></li>
-<li><a href="https://github.com/FlowiseAI/Flowise/commit/0140ba4a3dbb3edade37b4f5de4346fb47a62a0d">https://github.com/FlowiseAI/Flowise/commit/0140ba4a3dbb3edade37b4f5de4346fb47a62a0d</a></li>
-<li><a href="https://github.com/FlowiseAI/Flowise/releases/tag/flowise%403.1.0">https://github.com/FlowiseAI/Flowise/releases/tag/flowise%403.1.0</a></li>
-<li><a href="https://github.com/advisories/GHSA-g8g5-48h4-5r8h">https://github.com/advisories/GHSA-g8g5-48h4-5r8h</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-g8g5-48h4-5r8h</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-07-08T15:32:00.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[flowise] Duplicate Advisory: Flowise has path traversal in vector store `basePath']]></title>
-        <id>https://github.com/advisories/GHSA-g8g5-48h4-5r8h</id>
-        <link href="https://github.com/advisories/GHSA-g8g5-48h4-5r8h"/>
-        <updated>2026-12-23T19:12:14.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>flowise</td>
-<td><code>&lt; 3.1.0</code></td>
-<td><code>3.1.0</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="duplicate-advisory">Duplicate Advisory</h3>
-<p>This advisory has been withdrawn because it is a duplicate of GHSA-w6v6-49gh-mc9w. This link is maintained to preserve external references.</p>
-<h3 id="original-description">Original Description</h3>
-<p>Flowise before 3.1.0 contains a path traversal vulnerability in Faiss and SimpleStore vector store implementations that accept unsanitized basePath parameters from authenticated users. Attackers with valid API tokens can write vector store data to arbitrary filesystem locations, potentially enabling code execution or data exfiltration.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-w6v6-49gh-mc9w">https://github.com/FlowiseAI/Flowise/security/advisories/GHSA-w6v6-49gh-mc9w</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-56273">https://nvd.nist.gov/vuln/detail/CVE-2026-56273</a></li>
-<li><a href="https://www.vulncheck.com/advisories/flowise-path-traversal-in-vector-store-basepath-parameter">https://www.vulncheck.com/advisories/flowise-path-traversal-in-vector-store-basepath-parameter</a></li>
-<li><a href="https://github.com/FlowiseAI/Flowise/pull/5729">https://github.com/FlowiseAI/Flowise/pull/5729</a></li>
-<li><a href="https://github.com/FlowiseAI/Flowise/commit/0140ba4a3dbb3edade37b4f5de4346fb47a62a0d">https://github.com/FlowiseAI/Flowise/commit/0140ba4a3dbb3edade37b4f5de4346fb47a62a0d</a></li>
-<li><a href="https://github.com/FlowiseAI/Flowise/releases/tag/flowise%403.1.0">https://github.com/FlowiseAI/Flowise/releases/tag/flowise%403.1.0</a></li>
-<li><a href="https://github.com/advisories/GHSA-g8g5-48h4-5r8h">https://github.com/advisories/GHSA-g8g5-48h4-5r8h</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-g8g5-48h4-5r8h</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-07-08T15:32:00.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[@line/liff] line/liff: DOM-based cross-site scripting]]></title>
-        <id>https://github.com/advisories/GHSA-wppr-qmp4-w627</id>
-        <link href="https://github.com/advisories/GHSA-wppr-qmp4-w627"/>
-        <updated>2026-12-23T16:08:03.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>@line/liff</td>
-<td><code>&gt;= 2.20.0, &lt; 2.31.1</code></td>
-<td><code>2.31.1</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="summary">Summary</h3>
-<p>LIFF SDK versions 2.20.0 through 2.31.0 contain a DOM-based cross-site scripting (XSS) vulnerability. If a user opens a specially crafted URL in an external browser, arbitrary JavaScript may execute in the origin of the affected LIFF application's endpoint.</p>
-<h3 id="impact">Impact</h3>
-<p>Depending on the application's state and implementation, an attacker may be able to:</p>
-<ul>
-<li>Read authentication tokens or other sensitive data accessible to JavaScript in the application's origin.</li>
-<li>Read localStorage data or cookies accessible to JavaScript. Cookies marked HttpOnly cannot be read directly through JavaScript.</li>
-<li>Perform unauthorized actions using the user's session, subject to the application's authorization controls.</li>
-<li>Modify the application's displayed content or redirect the user to a phishing page.</li>
-</ul>
-<p>Token disclosure depends on whether the token is present and accessible to the injected script.</p>
-<h3 id="patches">Patches</h3>
-<p>The vulnerability is fixed in LIFF SDK version 2.31.1. Upgrade affected applications to version 2.31.1 or later.</p>
-<ul>
-<li>Applications using the CDN edge URL, <a href="https://static.line-scdn.net/liff/edge/2/sdk.js">https://static.line-scdn.net/liff/edge/2/sdk.js</a>, receive updated SDK releases automatically. Verify that the deployed application loads a fixed version.</li>
-<li>Applications using a fixed CDN version must update the SDK URL to a fixed version.</li>
-<li>Applications using @line/liff from npm must update their dependency and lockfile as applicable, rebuild the application, and deploy the updated bundle.</li>
-<li>Applications serving a copy of the SDK must replace that copy with a fixed version.</li>
-</ul>
-<p>If application-managed caches retain an affected SDK or application bundle, update those caches as part of deployment.</p>
-<h3 id="disclosure-status">Disclosure status</h3>
-<p>Technical details are being withheld to allow application developers time to update affected deployments.</p>
-<h3 id="acknowledgments">Acknowledgments</h3>
-<p>We thank the researcher who reported this vulnerability through <a href="https://bugbounty.linecorp.com/ja/">LY Corporation's vulnerability reporting program</a>.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://developers.line.biz/en/docs/liff/release-notes/#liff-v2-31-1">LIFF v2.31.1 release notes</a></li>
-<li><a href="https://developers.line.biz/en/news/2026/09/30/release-liff-2-31-1/">LIFF v2.31.1 release announcement</a></li>
-</ul>
-<h3 id="references-1">References</h3>
-<ul>
-<li><a href="https://github.com/line/liff/security/advisories/GHSA-wppr-qmp4-w627">https://github.com/line/liff/security/advisories/GHSA-wppr-qmp4-w627</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-112148">https://nvd.nist.gov/vuln/detail/CVE-2026-112148</a></li>
-<li><a href="https://developers.line.biz/en/docs/liff/release-notes/#liff-v2-31-1">https://developers.line.biz/en/docs/liff/release-notes/#liff-v2-31-1</a></li>
-<li><a href="https://developers.line.biz/en/news/2026/09/30/release-liff-2-31-1">https://developers.line.biz/en/news/2026/09/30/release-liff-2-31-1</a></li>
-<li><a href="https://line.github.io/security-advisory-blog/CVE-2026-112148">https://line.github.io/security-advisory-blog/CVE-2026-112148</a></li>
-<li><a href="https://www.npmjs.com/package/@line/liff/v/2.20.0">https://www.npmjs.com/package/@line/liff/v/2.20.0</a></li>
-<li><a href="https://www.npmjs.com/package/@line/liff/v/2.31.0">https://www.npmjs.com/package/@line/liff/v/2.31.0</a></li>
-<li><a href="https://www.npmjs.com/package/@line/liff/v/2.31.1">https://www.npmjs.com/package/@line/liff/v/2.31.1</a></li>
-<li><a href="https://github.com/advisories/GHSA-wppr-qmp4-w627">https://github.com/advisories/GHSA-wppr-qmp4-w627</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-wppr-qmp4-w627</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-12-23T16:07:59.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[joi] joi: Prototype pollution via a `__proto__` language key in custom messages]]></title>
-        <id>https://github.com/advisories/GHSA-6w3j-5fw6-r9vr</id>
-        <link href="https://github.com/advisories/GHSA-6w3j-5fw6-r9vr"/>
-        <updated>2026-12-23T15:43:58.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>joi</td>
-<td><code>&gt;= 17.1.1, &lt; 17.13.6</code></td>
-<td><code>17.13.6</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="impact">Impact</h3>
-<p>An application that passes attacker-controlled data into joi's custom message configuration (<code>messages()</code>, <code>message()</code>, <code>prefs({ messages })</code>, <code>Joi.extend({ messages })</code> or <code>rule({ message })</code>) lets the attacker write properties onto <code>Object.prototype</code>, where every object in the process then inherits them. A key named <code>__proto__</code> was treated as a language name, and the code reused the object it found at that key, which resolves to the prototype rather than to a new own property; a key named <code>constructor</code> did the same to the <code>Object</code> function's statics. A consuming application that gates on the mere presence of a property (<code>if (user.isAdmin)</code>) can be made to take the wrong branch for every object it inspects.</p>
-<p>This is not reachable from data that joi validates. Custom messages are schema-construction configuration, normally written by the application developer. Exploitation therefore requires an application that feeds untrusted input straight into schema construction.</p>
-<h3 id="patches">Patches</h3>
-<p>Upgrade to version 18.2.5 or 17.13.6.</p>
-<h3 id="workarounds">Workarounds</h3>
-<p>Do not pass untrusted input into <code>messages()</code>, <code>message()</code>, <code>prefs({ messages })</code>, <code>Joi.extend({ messages })</code> or <code>rule({ message })</code>. Or validate that they don't contain any <code>__proto__</code> or <code>constructor</code> property.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/hapijs/joi/security/advisories/GHSA-6w3j-5fw6-r9vr">https://github.com/hapijs/joi/security/advisories/GHSA-6w3j-5fw6-r9vr</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-84368">https://nvd.nist.gov/vuln/detail/CVE-2026-84368</a></li>
-<li><a href="https://github.com/hapijs/joi/pull/3138">https://github.com/hapijs/joi/pull/3138</a></li>
-<li><a href="https://github.com/hapijs/joi/pull/3139">https://github.com/hapijs/joi/pull/3139</a></li>
-<li><a href="https://github.com/hapijs/joi/commit/8d0b808f3e874d28f9078f61b7742290989afb36">https://github.com/hapijs/joi/commit/8d0b808f3e874d28f9078f61b7742290989afb36</a></li>
-<li><a href="https://github.com/hapijs/joi/commit/90d07571923c90e3432a328fc041d1cda03d30fa">https://github.com/hapijs/joi/commit/90d07571923c90e3432a328fc041d1cda03d30fa</a></li>
-<li><a href="https://github.com/advisories/GHSA-6w3j-5fw6-r9vr">https://github.com/advisories/GHSA-6w3j-5fw6-r9vr</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-6w3j-5fw6-r9vr</uri>
-        </author>
-        <category label="severity" term="LOW"/>
-        <published>2026-09-08T20:55:58.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[mongoose] Mongoose: sanitizeProjection does not strip projection expressions, allowing field values to be read under other keys]]></title>
-        <id>https://github.com/advisories/GHSA-5554-xpxf-j3jr</id>
-        <link href="https://github.com/advisories/GHSA-5554-xpxf-j3jr"/>
-        <updated>2026-12-23T15:38:34.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>mongoose</td>
-<td><code>&lt; 6.13.13</code></td>
-<td><code>6.13.13</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="summary">Summary</h3>
-<p>Mongoose's <code>sanitizeProjection</code> option is meant to make untrusted query projections safe by converting projection values to numbers. In Mongoose 5.13 through 7.x it only converted values that were <strong>strings</strong>. Projection values that are objects or arrays are aggregation expressions in MongoDB 4.4+, and they were passed to MongoDB unchanged. As a result, an attacker who controls projection values can still:</p>
-<ul>
-<li>copy any field's value into another key, for example <code>{ name: { $concat: ['$password'] } }</code> or <code>{ name: ['$$ROOT'] }</code></li>
-<li>read index or sort key values with <code>$meta: 'indexKey'</code> or <code>$meta: 'sortKey'</code></li>
-<li>run server-side JavaScript with <code>$function</code>, if the MongoDB server has server-side JavaScript enabled, which is the default</li>
-</ul>
-<p>Separately, if casting an <code>$elemMatch</code> projection failed, Mongoose silently dropped the <strong>entire</strong> projection. The query then returned every field, including fields with schema-level <code>select: false</code>. This happens with or without <code>sanitizeProjection</code>.</p>
-<h3 id="details">Details</h3>
-<h3 id="1-expressions-pass-through-sanitizeprojection">1. Expressions pass through <code>sanitizeProjection</code></h3>
-<pre><code class="language-javascript">mongoose.set('sanitizeProjection', true);
-
-const User = mongoose.model('User', new Schema({
-  name: String,
-  password: { type: String, select: false }
-}));
-
-// Strings are converted to `1`, as documented: `name` is returned as-is
-await User.findOne().select({ name: '$password' });
-
-// But object and array expressions are not
-await User.findOne().select({ name: { $concat: ['$password'] } }); // { name: '&lt;password hash&gt;' }
-await User.findOne().select({ name: ['$$ROOT'] });                 // { name: [&lt;entire document&gt;] }
-await User.findOne().select({ name: { $function: { body: 'function(p) { return p; }', args: ['$password'], lang: 'js' } } });
-</code></pre>
-<p>This defeats the pattern of letting users choose which fields to return from an allowlist of keys while relying on <code>sanitizeProjection</code> to neutralize the values. It also gets around application-level output filtering, like <code>toJSON()</code> transforms that delete <code>password</code>, because the secret comes back under a different key.</p>
-<p>Other expression forms that also passed through:</p>
-<ul>
-<li><code>$slice</code> with an expression argument, like <code>{ tags: { $slice: ['$otherArray', 1] } }</code></li>
-<li>nested objects, like <code>{ profile: { bio: '$password' } }</code></li>
-<li><code>$meta</code> values other than <code>textScore</code>, like <code>{ name: { $meta: 'sortKey' } }</code> combined with <code>sort({ password: 1 })</code></li>
-</ul>
-<h3 id="2-elemmatch-cast-errors-drop-the-whole-projection">2. <code>$elemMatch</code> cast errors drop the whole projection</h3>
-<pre><code class="language-javascript">await User.findOne().select({ name: { x: 1, $elemMatch: { $eq: 'test' } } });
-// { name: 'test', password: '&lt;password hash&gt;', ... }
-</code></pre>
-<p><code>Query#_castFields()</code> returned the cast error instead of throwing it. <code>_optionsForExec()</code> then stored that error as the query's projection, and <code>_fieldsForExec()</code> ignored it, so no projection was sent to MongoDB. Every field came back, including fields excluded with <code>select: false</code>.</p>
-<h3 id="proof-of-concept">Proof of concept</h3>
-<pre><code class="language-javascript">mongoose.set('sanitizeProjection', true);
-
-const User = mongoose.model('User', new Schema({
-  name: String,
-  password: { type: String, select: false }
-}));
-
-// Strings are converted to `1`, as documented: `name` is returned as-is
-await User.findOne().select({ name: '$password' });
-
-// But object and array expressions are not
-await User.findOne().select({ name: { $concat: ['$password'] } }); // { name: '&lt;password hash&gt;' }
-await User.findOne().select({ name: ['$$ROOT'] });                 // { name: [&lt;entire document&gt;] }
-await User.findOne().select({ name: { $function: { body: 'function(p) { return p; }', args: ['$password'], lang: 'js' } } });
-
-await User.findOne().select({ name: { x: 1, $elemMatch: { $eq: 'test' } } });
-// { name: 'test', password: '&lt;password hash&gt;', ... }
-</code></pre>
-<h3 id="impact">Impact</h3>
-<p>Applications are affected if they pass user-controlled data into <code>select()</code>, <code>find(filter, projection)</code>, or the <code>projection</code> option, and rely on <code>sanitizeProjection</code> to make it safe. An attacker can read any field of the matched documents, including fields the application meant to hide. If server-side JavaScript is enabled, the attacker can also run arbitrary JavaScript in the MongoDB server's query engine; for example, a long-running function can consume server CPU until <code>maxTimeMS</code> or the operation is killed.</p>
-<p>The <code>$elemMatch</code> issue affects any application that passes a user-controlled <code>$elemMatch</code> projection, whether or not it uses <code>sanitizeProjection</code>.</p>
-<p><strong>Note:</strong> in Mongoose 6 and 7, <code>sanitizeProjection</code> does <strong>not</strong> prevent including fields deselected with <code>select: false</code>, for example with <code>select('+password')</code> or <code>select({ password: 1 })</code>. That protection was added in Mongoose 8.5.0 and is out of scope for this advisory.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/Automattic/mongoose/security/advisories/GHSA-5554-xpxf-j3jr">https://github.com/Automattic/mongoose/security/advisories/GHSA-5554-xpxf-j3jr</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142597">https://nvd.nist.gov/vuln/detail/CVE-2026-142597</a></li>
-<li><a href="https://github.com/Automattic/mongoose/commit/27c94b3f0cb9b6e9f8653f610d91da58d6ae1fb0">https://github.com/Automattic/mongoose/commit/27c94b3f0cb9b6e9f8653f610d91da58d6ae1fb0</a></li>
-<li><a href="https://github.com/Automattic/mongoose/commit/c369da407ee8bea907bb5af7bb94ce5deeb3e0e4">https://github.com/Automattic/mongoose/commit/c369da407ee8bea907bb5af7bb94ce5deeb3e0e4</a></li>
-<li><a href="https://github.com/Automattic/mongoose/commit/c5483b71438ececde3a272feef65e14666614093">https://github.com/Automattic/mongoose/commit/c5483b71438ececde3a272feef65e14666614093</a></li>
-<li><a href="https://github.com/Automattic/mongoose/commit/e68fc77a51cb5981ef107b823a19120bcd083404">https://github.com/Automattic/mongoose/commit/e68fc77a51cb5981ef107b823a19120bcd083404</a></li>
-<li><a href="https://github.com/advisories/GHSA-5554-xpxf-j3jr">https://github.com/advisories/GHSA-5554-xpxf-j3jr</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-5554-xpxf-j3jr</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-12-09T23:02:46.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[plist] plist has uncontrolled recursion in its binary property-list parser]]></title>
-        <id>https://github.com/advisories/GHSA-rwwr-mcmf-whxp</id>
-        <link href="https://github.com/advisories/GHSA-rwwr-mcmf-whxp"/>
-        <updated>2026-12-23T15:33:47.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>plist</td>
-<td><code>&gt;= 5.0.0, &lt; 5.0.1</code></td>
-<td><code>5.0.1</code></td>
-</tr>
-</tbody>
-</table>
-<p>plist.js (npm package 'plist') before 5.0.1 contains an uncontrolled resource consumption vulnerability in the binary property-list parser (parseBinary) that allows unauthenticated attackers to crash a Node.js process by exploiting unmemoized recursive resolution of shared object references for arrays and dictionaries. Attackers can craft a small binary plist (under 200 bytes) containing chained self-referencing object indices to trigger exponential (2^N) resolution calls and memory growth, causing an unrecoverable out-of-memory crash and denial of service.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124078">https://nvd.nist.gov/vuln/detail/CVE-2026-124078</a></li>
-<li><a href="https://github.com/TooTallNate/plist.js/commit/ac871e67aa0b0440da50bf40d58c6deddce9d8c1">https://github.com/TooTallNate/plist.js/commit/ac871e67aa0b0440da50bf40d58c6deddce9d8c1</a></li>
-<li><a href="https://github.com/TooTallNate/plist.js/releases/tag/plist%405.0.1">https://github.com/TooTallNate/plist.js/releases/tag/plist%405.0.1</a></li>
-<li><a href="https://www.vulncheck.com/advisories/plist-js-before-uncontrolled-resource-consumption-via-binary-parser">https://www.vulncheck.com/advisories/plist-js-before-uncontrolled-resource-consumption-via-binary-parser</a></li>
-<li><a href="https://github.com/advisories/GHSA-rwwr-mcmf-whxp">https://github.com/advisories/GHSA-rwwr-mcmf-whxp</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-rwwr-mcmf-whxp</uri>
-        </author>
-        <category label="severity" term="HIGH"/>
-        <published>2026-11-06T21:31:32.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[@actions/glob] @actions/glob globEscape is vulnerable to inefficient regular expression complexity]]></title>
-        <id>https://github.com/advisories/GHSA-2gwh-2hvc-7qgh</id>
-        <link href="https://github.com/advisories/GHSA-2gwh-2hvc-7qgh"/>
-        <updated>2026-12-22T22:51:56.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>@actions/glob</td>
-<td><code>&gt;= 0.5.0, &lt;= 0.7.0</code></td>
-<td>No fix available</td>
-</tr>
-</tbody>
-</table>
-<p>A vulnerability classified as problematic has been found in actions toolkit 0.5.0. This affects the function globEscape of the file toolkit/packages/glob/src/internal-pattern.ts of the component glob. The manipulation leads to inefficient regular expression complexity. It is possible to initiate the attack remotely.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-5890">https://nvd.nist.gov/vuln/detail/CVE-2025-5890</a></li>
-<li><a href="https://github.com/actions/toolkit/pull/2057">https://github.com/actions/toolkit/pull/2057</a></li>
-<li><a href="https://vuldb.com/?ctiid.311661">https://vuldb.com/?ctiid.311661</a></li>
-<li><a href="https://vuldb.com/?id.311661">https://vuldb.com/?id.311661</a></li>
-<li><a href="https://vuldb.com/?submit.585727">https://vuldb.com/?submit.585727</a></li>
-<li><a href="https://github.com/actions/toolkit/commit/f1d6d994406ccf553f554631c8aeff565b051950">https://github.com/actions/toolkit/commit/f1d6d994406ccf553f554631c8aeff565b051950</a></li>
-<li><a href="https://github.com/advisories/GHSA-2gwh-2hvc-7qgh">https://github.com/advisories/GHSA-2gwh-2hvc-7qgh</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-2gwh-2hvc-7qgh</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2025-06-09T21:30:51.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[npm-check-updates] npm-check-updates terminal escape sequence injection via unsanitized package and registry text]]></title>
-        <id>https://github.com/advisories/GHSA-xm8c-hvjf-c5q9</id>
-        <link href="https://github.com/advisories/GHSA-xm8c-hvjf-c5q9"/>
-        <updated>2026-12-22T22:50:31.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>npm-check-updates</td>
-<td><code>&lt; 23.1.0</code></td>
-<td><code>23.1.0</code></td>
-</tr>
-</tbody>
-</table>
-<p>npm-check-updates through 23.0.2, fixed in commit b554b84, contains a terminal escape sequence injection vulnerability that allows an attacker to embed arbitrary terminal control characters in a dependency's package.json homepage or repository URL fields. When a developer runs ncu with the --format homepage or --format repo option, unfiltered escape sequences are written directly to the terminal, enabling malicious output manipulation or other terminal-dependent effects.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-73035">https://nvd.nist.gov/vuln/detail/CVE-2026-73035</a></li>
-<li><a href="https://github.com/raineorshine/npm-check-updates/issues/1988">https://github.com/raineorshine/npm-check-updates/issues/1988</a></li>
-<li><a href="https://github.com/raineorshine/npm-check-updates/pull/1994">https://github.com/raineorshine/npm-check-updates/pull/1994</a></li>
-<li><a href="https://github.com/raineorshine/npm-check-updates/commit/b554b84848fc0b08a9d2b3d3db15e351387168cf">https://github.com/raineorshine/npm-check-updates/commit/b554b84848fc0b08a9d2b3d3db15e351387168cf</a></li>
-<li><a href="https://www.vulncheck.com/advisories/npm-check-updates-terminal-injection-via-unsanitized-escape-sequences">https://www.vulncheck.com/advisories/npm-check-updates-terminal-injection-via-unsanitized-escape-sequences</a></li>
-<li><a href="https://github.com/raineorshine/npm-check-updates/releases/tag/v23.1.0">https://github.com/raineorshine/npm-check-updates/releases/tag/v23.1.0</a></li>
-<li><a href="https://github.com/advisories/GHSA-xm8c-hvjf-c5q9">https://github.com/advisories/GHSA-xm8c-hvjf-c5q9</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-xm8c-hvjf-c5q9</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-08-10T21:32:09.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[openclaw] OpenClaw : Workspace dotenv files could override provider credentials]]></title>
-        <id>https://github.com/advisories/GHSA-4pqj-3c56-5fqq</id>
-        <link href="https://github.com/advisories/GHSA-4pqj-3c56-5fqq"/>
-        <updated>2026-12-22T22:46:57.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>openclaw</td>
-<td><code>&lt; 2026.5.28</code></td>
-<td><code>2026.5.28</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="summary">Summary</h3>
-<p>Workspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary.</p>
-<p>This advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed.</p>
-<h3 id="impact">Impact</h3>
-<p>When the affected feature is enabled and reachable, this could expose data or credentials that should have remained within the trusted boundary. Practical impact depends on the operator's configuration and whether lower-trust input can reach that path.</p>
-<h3 id="patched-versions">Patched Versions</h3>
-<p>The first stable patched version is <code>2026.5.28</code>.</p>
-<h3 id="mitigations">Mitigations</h3>
-<p>Upgrade to OpenClaw <code>2026.5.28</code> or later. Before upgrading, restrict the affected feature to trusted operators or disable it when it is not needed. As general hardening, keep channel and tool allowlists narrow, avoid sharing one Gateway between mutually untrusted users, and disable the affected feature when it is not needed.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-4pqj-3c56-5fqq">https://github.com/openclaw/openclaw/security/advisories/GHSA-4pqj-3c56-5fqq</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59261">https://nvd.nist.gov/vuln/detail/CVE-2026-59261</a></li>
-<li><a href="https://github.com/openclaw/openclaw/pull/83655">https://github.com/openclaw/openclaw/pull/83655</a></li>
-<li><a href="https://github.com/openclaw/openclaw/commit/85277c2db1fa98af84b234df91bbab1f87a37d96">https://github.com/openclaw/openclaw/commit/85277c2db1fa98af84b234df91bbab1f87a37d96</a></li>
-<li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.5.28">https://github.com/openclaw/openclaw/releases/tag/v2026.5.28</a></li>
-<li><a href="https://www.vulncheck.com/advisories/openclaw-credential-override-via-workspace-dotenv-files">https://www.vulncheck.com/advisories/openclaw-credential-override-via-workspace-dotenv-files</a></li>
-<li><a href="https://github.com/advisories/GHSA-4pqj-3c56-5fqq">https://github.com/advisories/GHSA-4pqj-3c56-5fqq</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-4pqj-3c56-5fqq</uri>
-        </author>
-        <category label="severity" term="HIGH"/>
-        <published>2026-12-22T22:46:54.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[openclaw] Duplicate Advisory: OpenClaw workspace .env loading permits provider credential injection]]></title>
-        <id>https://github.com/advisories/GHSA-rwrg-63c8-2784</id>
-        <link href="https://github.com/advisories/GHSA-rwrg-63c8-2784"/>
-        <updated>2026-12-22T22:46:37.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>openclaw</td>
-<td><code>&lt; 2026.5.28</code></td>
-<td>No fix available</td>
-</tr>
-</tbody>
-</table>
-<h2 id="duplicate-advisory">Duplicate Advisory</h2>
-<p>This advisory has been withdrawn because it is a duplicate of&nbsp;GHSA-4pqj-3c56-5fqq. This link is maintained to preserve external references.</p>
-<h2 id="original-description">Original Description</h2>
-<p>OpenClaw before 2026.5.28 contains a credential exposure vulnerability where workspace dotenv files can override provider credentials. Attackers with lower-trust access to configured input paths can expose sensitive data and credentials that should remain within trusted boundaries.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-4pqj-3c56-5fqq">https://github.com/openclaw/openclaw/security/advisories/GHSA-4pqj-3c56-5fqq</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59261">https://nvd.nist.gov/vuln/detail/CVE-2026-59261</a></li>
-<li><a href="https://www.vulncheck.com/advisories/openclaw-credential-override-via-workspace-dotenv-files">https://www.vulncheck.com/advisories/openclaw-credential-override-via-workspace-dotenv-files</a></li>
-<li><a href="https://github.com/advisories/GHSA-rwrg-63c8-2784">https://github.com/advisories/GHSA-rwrg-63c8-2784</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-rwrg-63c8-2784</uri>
-        </author>
-        <category label="severity" term="HIGH"/>
-        <published>2026-07-08T18:31:37.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[openclaw] OpenClaw : OpenShell filesystem mutations could race path validation]]></title>
-        <id>https://github.com/advisories/GHSA-crg9-c62w-j2p5</id>
-        <link href="https://github.com/advisories/GHSA-crg9-c62w-j2p5"/>
-        <updated>2026-12-22T22:46:26.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>openclaw</td>
-<td><code>&lt; 2026.7.1</code></td>
-<td><code>2026.7.1</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="summary">Summary</h3>
-<p>OpenShell filesystem mutations could race path validation. In affected versions, <code>remove</code>, <code>mkdir</code>, or <code>rename</code> could act on a different filesystem target after OpenClaw completed its sandbox path-safety check.</p>
-<p>This advisory is scoped to OpenShell local mirror mutations during a concurrent path change. It does not rely on an operator intentionally granting host filesystem access outside the sandbox.</p>
-<h3 id="impact">Impact</h3>
-<p>An attacker able to win the filesystem race could cause a sandboxed operation to mutate a host path outside the intended mirror root. Practical impact could include unauthorized deletion, directory creation, or rename operations with the OpenClaw process user's permissions.</p>
-<h3 id="patched-versions">Patched Versions</h3>
-<p>The first stable patched version is <code>2026.7.1</code>.</p>
-<h3 id="mitigations">Mitigations</h3>
-<p>upgrade to <code>openclaw@2026.7.1</code> or later. Before upgrading, disable OpenShell filesystem mutation operations for lower-trust workloads and avoid concurrent changes to mirror paths.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5">https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100597">https://nvd.nist.gov/vuln/detail/CVE-2026-100597</a></li>
-<li><a href="https://github.com/openclaw/openclaw/commit/c6f5725906dcaaaeeb0b5942addc844ffc579caf">https://github.com/openclaw/openclaw/commit/c6f5725906dcaaaeeb0b5942addc844ffc579caf</a></li>
-<li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.7.1">https://github.com/openclaw/openclaw/releases/tag/v2026.7.1</a></li>
-<li><a href="https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-path-traversal-via-filesystem-race">https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-path-traversal-via-filesystem-race</a></li>
-<li><a href="https://github.com/advisories/GHSA-crg9-c62w-j2p5">https://github.com/advisories/GHSA-crg9-c62w-j2p5</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-crg9-c62w-j2p5</uri>
-        </author>
-        <category label="severity" term="HIGH"/>
-        <published>2026-12-22T22:46:23.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[openclaw] Duplicate Advisory: OpenClaw OpenShell file-system bridge contains TOCTOU races in local mirror operations]]></title>
-        <id>https://github.com/advisories/GHSA-6c5g-hrqv-57wr</id>
-        <link href="https://github.com/advisories/GHSA-6c5g-hrqv-57wr"/>
-        <updated>2026-12-22T22:46:10.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>openclaw</td>
-<td><code>&lt; 2026.7.1</code></td>
-<td>No fix available</td>
-</tr>
-</tbody>
-</table>
-<h2 id="duplicate-advisory">Duplicate Advisory</h2>
-<p>This advisory has been withdrawn because it is a duplicate of&nbsp;GHSA-crg9-c62w-j2p5. This link is maintained to preserve external references.</p>
-<h2 id="original-description">Original Description</h2>
-<p>OpenClaw (npm package 'openclaw') before 2026.7.1 is vulnerable to a time-of-check time-of-use race condition in OpenShell local mirror filesystem mutation operations. The remove, mkdir, and rename operations could act on a different filesystem target after OpenClaw completed its sandbox path-safety check, if the path is changed concurrently. An attacker able to win the race can cause a sandboxed operation to delete, create, or rename a host path outside the intended mirror root with the permissions of the OpenClaw process user. This does not require an operator to have granted host filesystem access outside the sandbox. The issue is fixed in 2026.7.1.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5">https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100597">https://nvd.nist.gov/vuln/detail/CVE-2026-100597</a></li>
-<li><a href="https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-path-traversal-via-filesystem-race">https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-path-traversal-via-filesystem-race</a></li>
-<li><a href="https://github.com/advisories/GHSA-6c5g-hrqv-57wr">https://github.com/advisories/GHSA-6c5g-hrqv-57wr</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-6c5g-hrqv-57wr</uri>
-        </author>
-        <category label="severity" term="HIGH"/>
-        <published>2026-09-26T03:30:28.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[openclaw] OpenClaw: Group activation changes could omit owner authorization]]></title>
-        <id>https://github.com/advisories/GHSA-q9j5-4xr6-xqqw</id>
-        <link href="https://github.com/advisories/GHSA-q9j5-4xr6-xqqw"/>
-        <updated>2026-12-22T22:45:51.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>openclaw</td>
-<td><code>&lt; 2026.7.1</code></td>
-<td><code>2026.7.1</code></td>
-</tr>
-</tbody>
-</table>
-<h3 id="summary">Summary</h3>
-<p>Group activation changes could omit owner authorization. In affected versions, an authorized non-owner channel sender could change whether a group required mention-based activation.</p>
-<p>This advisory is scoped to persistent <code>/activation</code> policy changes. It does not make session presence or conversation ownership a security boundary; the failed control is the documented owner requirement for changing channel trigger policy.</p>
-<h3 id="impact">Impact</h3>
-<p>A non-owner sender could make the agent respond more broadly in a group or suppress expected activation behavior. This could expose responses to additional group traffic or reduce availability until an owner restored the intended setting.</p>
-<h3 id="patched-versions">Patched Versions</h3>
-<p>The first stable patched version is <code>2026.7.1</code>.</p>
-<h3 id="mitigations">Mitigations</h3>
-<p>upgrade to <code>openclaw@2026.7.1</code> or later. Before upgrading, disable activation-setting commands in shared channels and verify group activation configuration after untrusted command activity.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw">https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100593">https://nvd.nist.gov/vuln/detail/CVE-2026-100593</a></li>
-<li><a href="https://github.com/openclaw/openclaw/pull/97838">https://github.com/openclaw/openclaw/pull/97838</a></li>
-<li><a href="https://github.com/openclaw/openclaw/commit/3d4b7cade9cda614a29b920d6953ecd96219c476">https://github.com/openclaw/openclaw/commit/3d4b7cade9cda614a29b920d6953ecd96219c476</a></li>
-<li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.7.1">https://github.com/openclaw/openclaw/releases/tag/v2026.7.1</a></li>
-<li><a href="https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-activation">https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-activation</a></li>
-<li><a href="https://github.com/advisories/GHSA-q9j5-4xr6-xqqw">https://github.com/advisories/GHSA-q9j5-4xr6-xqqw</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-q9j5-4xr6-xqqw</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-12-22T22:45:48.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[openclaw] Duplicate Advisory: OpenClaw group activation changes insufficiently restrict privileged policy updates]]></title>
-        <id>https://github.com/advisories/GHSA-hh5c-9248-jvc5</id>
-        <link href="https://github.com/advisories/GHSA-hh5c-9248-jvc5"/>
-        <updated>2026-12-22T22:45:32.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>openclaw</td>
-<td><code>&lt; 2026.7.1</code></td>
-<td>No fix available</td>
-</tr>
-</tbody>
-</table>
-<h2 id="duplicate-advisory">Duplicate Advisory</h2>
-<p>This advisory has been withdrawn because it is a duplicate of&nbsp;GHSA-q9j5-4xr6-xqqw. This link is maintained to preserve external references.</p>
-<h2 id="original-description">Original Description</h2>
-<p>OpenClaw (npm package <code>openclaw</code>) before 2026.7.1 does not enforce the documented owner-only requirement for persistent <code>/activation</code> policy changes in group channels. An authorized non-owner channel sender can change whether the agent requires mention-based activation, causing the agent to respond more broadly in the group (exposing its responses to additional group traffic) or suppressing expected activation behavior until an owner restores the intended setting. The issue is fixed in version 2026.7.1.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw">https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw</a></li>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-100593">https://nvd.nist.gov/vuln/detail/CVE-2026-100593</a></li>
-<li><a href="https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-activation">https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-activation</a></li>
-<li><a href="https://github.com/advisories/GHSA-hh5c-9248-jvc5">https://github.com/advisories/GHSA-hh5c-9248-jvc5</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-hh5c-9248-jvc5</uri>
-        </author>
-        <category label="severity" term="MODERATE"/>
-        <published>2026-09-26T03:30:28.000Z</published>
     </entry>
 </feed>
