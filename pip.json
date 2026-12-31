@@ -6,6 +6,20 @@
     "description": "Security Advisory for Python packages hosted at PyPI.org on GitHub",
     "items": [
         {
+            "content_html": "<h3>Affected versions</h3>\n<table>\n<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>\n<tbody>\n<tr>\n<td>fedml</td>\n<td><code>&lt;= 0.9.6</code></td>\n<td>No fix available</td>\n</tr>\n</tbody>\n</table>\n<p>A weakness has been identified in FedML-AI FedML up to 0.8.9. Affected is the function sendMessage of the file grpc_server.py of the component gRPC server. Executing a manipulation can lead to deserialization. The attack may be performed from remote. The vendor was contacted early about this disclosure but did not respond in any way.</p>\n<h3 id=\"references\">References</h3>\n<ul>\n<li><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-5536\">https://nvd.nist.gov/vuln/detail/CVE-2026-5536</a></li>\n<li><a href=\"https://github.com/AnalogyC0de/public_exp/issues/26\">https://github.com/AnalogyC0de/public_exp/issues/26</a></li>\n<li><a href=\"https://vuldb.com/submit/782201\">https://vuldb.com/submit/782201</a></li>\n<li><a href=\"https://vuldb.com/vuln/355289\">https://vuldb.com/vuln/355289</a></li>\n<li><a href=\"https://vuldb.com/vuln/355289/cti\">https://vuldb.com/vuln/355289/cti</a></li>\n<li><a href=\"https://github.com/advisories/GHSA-2fpx-xrc2-7qf3\">https://github.com/advisories/GHSA-2fpx-xrc2-7qf3</a></li>\n</ul>\n",
+            "url": "https://github.com/advisories/GHSA-2fpx-xrc2-7qf3",
+            "title": "[fedml] FedML Improper has an Input Validation vulnerability",
+            "date_modified": "2026-12-31T00:08:29.000Z",
+            "date_published": "2026-04-05T06:32:02.000Z",
+            "author": {
+                "name": "GitHub",
+                "url": "https://github.com/advisories/GHSA-2fpx-xrc2-7qf3"
+            },
+            "tags": [
+                "severity"
+            ]
+        },
+        {
             "content_html": "<h3>Affected versions</h3>\n<table>\n<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>\n<tbody>\n<tr>\n<td>sglang</td>\n<td><code>&gt;= 0.4.0, &lt; 1.0.0</code></td>\n<td><code>1.0.0</code></td>\n</tr>\n</tbody>\n</table>\n<h3 id=\"summary\">Summary</h3>\n<p>SGLang's weight-transfer endpoints let an HTTP caller do two things:</p>\n<ul>\n<li>enroll an address it controls as a member of the distributed process group, and then have the server broadcast every model weight to it;</li>\n<li>push weights into the served model.</li>\n</ul>\n<p>Before 1.0.0 these endpoints needed no credential on servers started without API keys (the default), so anyone who could reach the HTTP port could use them.</p>\n<p>CVE-2026-15978 covers weight disclosure through the two broadcast endpoints. This advisory also covers related access to read and replace weights through three other endpoints fixed in the same release, which is why it includes an integrity impact.</p>\n<h3 id=\"details\">Details</h3>\n<p>Affected endpoints:</p>\n<ul>\n<li><code>/init_weights_send_group_for_remote_instance</code> and <code>/send_weights_to_remote_instance</code> (from 0.5.3rc0; first stable release 0.5.3), which broadcast the weights to the enrolled address;</li>\n<li><code>/init_weights_update_group</code>, <code>/update_weights_from_distributed</code> and <code>/get_weights_by_name</code> (from 0.4.0), which read or replace weights.</li>\n</ul>\n<p>They cross from the HTTP control plane into the <code>torch.distributed</code> model-management plane.</p>\n<h3 id=\"impact\">Impact</h3>\n<ul>\n<li>Theft of proprietary model weights.</li>\n<li>Silent replacement of weights to change model behaviour.</li>\n</ul>\n<p>Both apply on servers reachable without API keys.</p>\n<h3 id=\"patches\">Patches</h3>\n<p>Fixed in <strong>1.0.0</strong> (#49895, #49896). These routes now require <code>--admin-api-key</code> and are refused with 403 when no admin key is configured.</p>\n<h3 id=\"workarounds\">Workarounds</h3>\n<ul>\n<li>Restrict these routes to trusted administrators at the network boundary or a reverse proxy. If you use an admin key on an affected release, also block untrusted access to both <code>/server_info</code> and <code>/get_server_info</code>, which disclose it before 1.0.0 (CVE-2026-15977), and rotate any keys that may have been exposed. Do not rely on API keys alone.</li>\n</ul>\n<h3 id=\"references\">References</h3>\n<ul>\n<li><a href=\"https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm\">https://github.com/sgl-project/sglang/security/advisories/GHSA-cpqq-22v3-2wfm</a></li>\n<li><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-15978\">https://nvd.nist.gov/vuln/detail/CVE-2026-15978</a></li>\n<li><a href=\"https://thoughts.apoorvdayal.com/posts/sglang-disclosures\">https://thoughts.apoorvdayal.com/posts/sglang-disclosures</a></li>\n<li><a href=\"https://github.com/advisories/GHSA-cpqq-22v3-2wfm\">https://github.com/advisories/GHSA-cpqq-22v3-2wfm</a></li>\n</ul>\n",
             "url": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
             "title": "[sglang] SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)",
@@ -266,20 +280,6 @@
             "author": {
                 "name": "GitHub",
                 "url": "https://github.com/advisories/GHSA-q28r-579j-9qxq"
-            },
-            "tags": [
-                "severity"
-            ]
-        },
-        {
-            "content_html": "<h3>Affected versions</h3>\n<table>\n<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>\n<tbody>\n<tr>\n<td>apache-gravitino</td>\n<td><code>&gt;= 1.0.0, &lt; 1.2.1</code></td>\n<td><code>1.2.1</code></td>\n</tr>\n</tbody>\n</table>\n<p>URL path injection via unencoded user-supplied identifiers vulnerability in Apache Gravitino.</p>\n<p>This issue affects Apache Gravitino: from 1.0.0 before 1.2.1.</p>\n<p>Users are recommended to upgrade to version 1.2.1, which fixes the issue.</p>\n<h3 id=\"references\">References</h3>\n<ul>\n<li><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-41041\">https://nvd.nist.gov/vuln/detail/CVE-2026-41041</a></li>\n<li><a href=\"https://lists.apache.org/thread/4dnwg1qzb2yns1fkfmq0z45vmwyzytgz\">https://lists.apache.org/thread/4dnwg1qzb2yns1fkfmq0z45vmwyzytgz</a></li>\n<li><a href=\"http://www.openwall.com/lists/oss-security/2026/07/13/1\">http://www.openwall.com/lists/oss-security/2026/07/13/1</a></li>\n<li><a href=\"https://github.com/pypa/advisory-database/tree/main/vulns/apache-gravitino/PYSEC-2026-3441.yaml\">https://github.com/pypa/advisory-database/tree/main/vulns/apache-gravitino/PYSEC-2026-3441.yaml</a></li>\n<li><a href=\"https://github.com/advisories/GHSA-p87c-hmgx-wg42\">https://github.com/advisories/GHSA-p87c-hmgx-wg42</a></li>\n</ul>\n",
-            "url": "https://github.com/advisories/GHSA-p87c-hmgx-wg42",
-            "title": "[apache-gravitino] Apache Gravitino has URL path injection via unencoded user-supplied identifiers",
-            "date_modified": "2026-12-28T21:47:52.000Z",
-            "date_published": "2026-07-13T12:35:01.000Z",
-            "author": {
-                "name": "GitHub",
-                "url": "https://github.com/advisories/GHSA-p87c-hmgx-wg42"
             },
             "tags": [
                 "severity"

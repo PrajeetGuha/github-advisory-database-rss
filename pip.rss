@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://prajeetguha.github.io/github-advisory-database-rss/pip.rss</id>
     <title>Security Advisory for Python packages hosted at PyPI.org</title>
-    <updated>2026-12-30T21:49:50.169Z</updated>
+    <updated>2026-12-31T02:12:18.175Z</updated>
     <generator>github-advisory-database-rss</generator>
     <link rel="alternate" href="https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"/>
     <subtitle>Security Advisory for Python packages hosted at PyPI.org on GitHub</subtitle>
@@ -11,6 +11,41 @@
     <category term="HIGH"/>
     <category term="MODERATE"/>
     <category term="LOW"/>
+    <entry>
+        <title type="html"><![CDATA[[fedml] FedML Improper has an Input Validation vulnerability]]></title>
+        <id>https://github.com/advisories/GHSA-2fpx-xrc2-7qf3</id>
+        <link href="https://github.com/advisories/GHSA-2fpx-xrc2-7qf3"/>
+        <updated>2026-12-31T00:08:29.000Z</updated>
+        <content type="html"><![CDATA[<h3>Affected versions</h3>
+<table>
+<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
+<tbody>
+<tr>
+<td>fedml</td>
+<td><code>&lt;= 0.9.6</code></td>
+<td>No fix available</td>
+</tr>
+</tbody>
+</table>
+<p>A weakness has been identified in FedML-AI FedML up to 0.8.9. Affected is the function sendMessage of the file grpc_server.py of the component gRPC server. Executing a manipulation can lead to deserialization. The attack may be performed from remote. The vendor was contacted early about this disclosure but did not respond in any way.</p>
+<h3 id="references">References</h3>
+<ul>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5536">https://nvd.nist.gov/vuln/detail/CVE-2026-5536</a></li>
+<li><a href="https://github.com/AnalogyC0de/public_exp/issues/26">https://github.com/AnalogyC0de/public_exp/issues/26</a></li>
+<li><a href="https://vuldb.com/submit/782201">https://vuldb.com/submit/782201</a></li>
+<li><a href="https://vuldb.com/vuln/355289">https://vuldb.com/vuln/355289</a></li>
+<li><a href="https://vuldb.com/vuln/355289/cti">https://vuldb.com/vuln/355289/cti</a></li>
+<li><a href="https://github.com/advisories/GHSA-2fpx-xrc2-7qf3">https://github.com/advisories/GHSA-2fpx-xrc2-7qf3</a></li>
+</ul>
+]]></content>
+        <author>
+            <name>GitHub</name>
+            <email>GitHub@noreply.github.com</email>
+            <uri>https://github.com/advisories/GHSA-2fpx-xrc2-7qf3</uri>
+        </author>
+        <category label="severity" term="MODERATE"/>
+        <published>2026-04-05T06:32:02.000Z</published>
+    </entry>
     <entry>
         <title type="html"><![CDATA[[sglang] SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)]]></title>
         <id>https://github.com/advisories/GHSA-cpqq-22v3-2wfm</id>
@@ -1194,42 +1229,6 @@ bleach.linkify(payload, parse_email=True)
             <uri>https://github.com/advisories/GHSA-q28r-579j-9qxq</uri>
         </author>
         <category label="severity" term="MODERATE"/>
-        <published>2026-07-13T12:35:01.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[[apache-gravitino] Apache Gravitino has URL path injection via unencoded user-supplied identifiers]]></title>
-        <id>https://github.com/advisories/GHSA-p87c-hmgx-wg42</id>
-        <link href="https://github.com/advisories/GHSA-p87c-hmgx-wg42"/>
-        <updated>2026-12-28T21:47:52.000Z</updated>
-        <content type="html"><![CDATA[<h3>Affected versions</h3>
-<table>
-<thead><tr><th>Package</th><th>Vulnerable versions</th><th>Patched version</th></tr></thead>
-<tbody>
-<tr>
-<td>apache-gravitino</td>
-<td><code>&gt;= 1.0.0, &lt; 1.2.1</code></td>
-<td><code>1.2.1</code></td>
-</tr>
-</tbody>
-</table>
-<p>URL path injection via unencoded user-supplied identifiers vulnerability in Apache Gravitino.</p>
-<p>This issue affects Apache Gravitino: from 1.0.0 before 1.2.1.</p>
-<p>Users are recommended to upgrade to version 1.2.1, which fixes the issue.</p>
-<h3 id="references">References</h3>
-<ul>
-<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-41041">https://nvd.nist.gov/vuln/detail/CVE-2026-41041</a></li>
-<li><a href="https://lists.apache.org/thread/4dnwg1qzb2yns1fkfmq0z45vmwyzytgz">https://lists.apache.org/thread/4dnwg1qzb2yns1fkfmq0z45vmwyzytgz</a></li>
-<li><a href="http://www.openwall.com/lists/oss-security/2026/07/13/1">http://www.openwall.com/lists/oss-security/2026/07/13/1</a></li>
-<li><a href="https://github.com/pypa/advisory-database/tree/main/vulns/apache-gravitino/PYSEC-2026-3441.yaml">https://github.com/pypa/advisory-database/tree/main/vulns/apache-gravitino/PYSEC-2026-3441.yaml</a></li>
-<li><a href="https://github.com/advisories/GHSA-p87c-hmgx-wg42">https://github.com/advisories/GHSA-p87c-hmgx-wg42</a></li>
-</ul>
-]]></content>
-        <author>
-            <name>GitHub</name>
-            <email>GitHub@noreply.github.com</email>
-            <uri>https://github.com/advisories/GHSA-p87c-hmgx-wg42</uri>
-        </author>
-        <category label="severity" term="CRITICAL"/>
         <published>2026-07-13T12:35:01.000Z</published>
     </entry>
 </feed>
